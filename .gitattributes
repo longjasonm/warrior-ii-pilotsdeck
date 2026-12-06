@@ -5,3 +5,6 @@
 *.png binary
 *.ppp binary
 *.streamDeckProfile binary
+
+# Preserve archived release extras byte-for-byte.
+docs/baseline/** -text
