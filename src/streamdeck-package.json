@@ -1,0 +1,12 @@
+{
+  "AppVersion": "7.6.1.23033",
+  "DeviceModel": "20GAA9902",
+  "DeviceSettings": null,
+  "FormatVersion": 1,
+  "OSType": "Windows",
+  "OSVersion": "10.0.26200",
+  "RequiredPlugins": [
+    "com.extension.pilotsdeck",
+    "com.elgato.streamdeck.page"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "Device": {
+    "Model": "20GAA9902",
+    "UUID": "9f4a6615-2bf0-40b7-8b26-e0bc7b8382b9"
+  },
+  "Name": "Just Flight Warrior II - XP12 - 15 Key v0.2.1",
+  "Pages": {
+    "Current": "00000000-0000-0000-0000-000000000000",
+    "Default": "d4a63d06-21ff-450e-b233-781afa4409fc",
+    "Pages": [
+      "e5107124-4eb5-4713-bd4b-77c33aedd0e9",
+      "0f760ffc-79d0-4e6a-831a-4653dfdf7a3f",
+      "a4e412ad-e946-4918-8648-25e7ff1422e9",
+      "88f97bce-630f-44fc-96bf-ac33e04f955b",
+      "d7d6d14e-2957-4465-b383-52b29a4bf494",
+      "e8726ce5-aa8b-44c9-81fb-ff9031d70178",
+      "310fb744-4965-4878-8be4-454564feead4",
+      "c77d1a92-5c7e-4cc2-8e28-ac9fc0bcef6b",
+      "a0054998-4e5f-4049-9d72-f245564d79ff",
+      "6d2f65f9-303d-4b66-9338-44a960eaa5cf"
+    ]
+  },
+  "Version": "3.0"
+}

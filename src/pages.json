@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D4A63D06-21FF-450E-B233-781AFA4409FC",
+    "file": "default.json",
+    "name": ""
+  },
+  {
+    "id": "E5107124-4EB5-4713-BD4B-77C33AEDD0E9",
+    "file": "home.json",
+    "name": "HOME"
+  },
+  {
+    "id": "0F760FFC-79D0-4E6A-831A-4653DFDF7A3F",
+    "file": "start.json",
+    "name": "START"
+  },
+  {
+    "id": "A4E412AD-E946-4918-8648-25E7FF1422E9",
+    "file": "light-gnd.json",
+    "name": "LIGHT/GND"
+  },
+  {
+    "id": "88F97BCE-630F-44FC-96BF-AC33E04F955B",
+    "file": "com.json",
+    "name": "COM"
+  },
+  {
+    "id": "D7D6D14E-2957-4465-B383-52B29A4BF494",
+    "file": "nav.json",
+    "name": "NAV"
+  },
+  {
+    "id": "E8726CE5-AA8B-44C9-81FB-FF9031D70178",
+    "file": "gps.json",
+    "name": "GPS"
+  },
+  {
+    "id": "310FB744-4965-4878-8BE4-454564FEEAD4",
+    "file": "autopilot.json",
+    "name": "AUTOPILOT"
+  },
+  {
+    "id": "C77D1A92-5C7E-4CC2-8E28-AC9FC0BCEF6B",
+    "file": "instruments.json",
+    "name": "INSTRUMENTS"
+  },
+  {
+    "id": "A0054998-4E5F-4049-9D72-F245564D79FF",
+    "file": "engine.json",
+    "name": "ENGINE"
+  },
+  {
+    "id": "6D2F65F9-303D-4B66-9338-44A960EAA5CF",
+    "file": "xpdr.json",
+    "name": "XPDR"
+  },
+  {
+    "id": "8A648D3E-83CE-4133-8D8E-9FC20E99BDA0",
+    "file": "tools.json",
+    "name": "TOOLS"
+  }
+]

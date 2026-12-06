@@ -1,0 +1,10 @@
+{
+  "packageformat": 1,
+  "title": "Just Flight Warrior II - XP12 - 15 Key v0.2.1",
+  "versionpackage": "0.2.1",
+  "aircraft": "Just Flight PA-28-161 Warrior II / X-Plane 12",
+  "author": "Custom profile",
+  "url": "https://github.com/Fragtality/PilotsDeck",
+  "notes": "Native Stream Deck export archive wrapper and UUID page paths corrected. v0.2 actions and artwork unchanged. Ramp-test before use.",
+  "versionplugin": "0.9.8"
+}

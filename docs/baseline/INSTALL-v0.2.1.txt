@@ -1,0 +1,1 @@
+Import PPP via Profile Manager, or if v0.1 graphics are already installed, double-click the standalone .streamDeckProfile. Select the v0.2.1 profile manually. Update automatic mapping after testing. v0.2 action settings and graphics unchanged; native export structure repaired. Live import not tested here.

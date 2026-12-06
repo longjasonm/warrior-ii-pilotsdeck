@@ -1,0 +1,1139 @@
+{
+  "HOME": [
+    {
+      "kind": "switch",
+      "label": "BATTERY",
+      "dataref": "sim/cockpit/electrical/battery_on",
+      "command": "sim/electrical/battery_1_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "ALTERNATOR",
+      "dataref": "sim/cockpit/electrical/generator_on[0]",
+      "command": "sim/electrical/generator_1_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "FUEL PUMP",
+      "dataref": "sim/cockpit2/engine/actuators/fuel_pump_on[0]",
+      "command": "sim/fuel/fuel_pump_1_tog",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "LANDING",
+      "dataref": "sim/cockpit/electrical/landing_lights_on",
+      "command": "sim/lights/landing_lights_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "PITOT HEAT",
+      "dataref": "sim/cockpit/switches/pitot_heat_on",
+      "command": "sim/ice/pitot_heat0_tog",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "nav",
+      "label": "START",
+      "target": "START"
+    },
+    {
+      "kind": "nav",
+      "label": "LIGHT/GND",
+      "target": "LIGHT/GND"
+    },
+    {
+      "kind": "nav",
+      "label": "COM",
+      "target": "COM"
+    },
+    {
+      "kind": "nav",
+      "label": "NAV",
+      "target": "NAV"
+    },
+    {
+      "kind": "nav",
+      "label": "GPS",
+      "target": "GPS"
+    },
+    {
+      "kind": "nav",
+      "label": "AUTOPILOT",
+      "target": "AUTOPILOT"
+    },
+    {
+      "kind": "nav",
+      "label": "INSTRUMENTS",
+      "target": "INSTRUMENTS"
+    },
+    {
+      "kind": "nav",
+      "label": "ENGINE",
+      "target": "ENGINE"
+    },
+    {
+      "kind": "nav",
+      "label": "XPDR",
+      "target": "XPDR"
+    },
+    {
+      "kind": "nav",
+      "label": "TOOLS",
+      "target": "TOOLS"
+    }
+  ],
+  "START": [
+    {
+      "kind": "switch",
+      "label": "BATTERY",
+      "dataref": "sim/cockpit/electrical/battery_on",
+      "command": "sim/electrical/battery_1_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "ALTERNATOR",
+      "dataref": "sim/cockpit/electrical/generator_on[0]",
+      "command": "sim/electrical/generator_1_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "FUEL PUMP",
+      "dataref": "sim/cockpit2/engine/actuators/fuel_pump_on[0]",
+      "command": "sim/fuel/fuel_pump_1_tog",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "PARK BRAKE",
+      "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+      "command": "sim/flight_controls/brakes_toggle_max",
+      "on": ">=0.5",
+      "off": "<0.5"
+    },
+    {
+      "kind": "switch",
+      "label": "CARB HEAT",
+      "dataref": "sim/cockpit2/engine/actuators/carb_heat_ratio[0]",
+      "command": "sim/engines/carb_heat_toggle",
+      "on": ">=0.5",
+      "off": "<0.5"
+    },
+    {
+      "kind": "value",
+      "label": "IGNITION",
+      "dataref": "thranda/starter_key1",
+      "unit": "KEY POS",
+      "fmt": "0",
+      "scalar": "1",
+      "mapping": "0=OFF:1=R:2=L:3=BOTH:4=START"
+    },
+    {
+      "kind": "write",
+      "label": "MAG OFF",
+      "dataref": "thranda/starter_key1",
+      "value": 0
+    },
+    {
+      "kind": "write",
+      "label": "MAG R",
+      "dataref": "thranda/starter_key1",
+      "value": 1
+    },
+    {
+      "kind": "write",
+      "label": "MAG L",
+      "dataref": "thranda/starter_key1",
+      "value": 2
+    },
+    {
+      "kind": "write",
+      "label": "MAG BOTH",
+      "dataref": "thranda/starter_key1",
+      "value": 3
+    },
+    {
+      "kind": "write",
+      "label": "START / HOLD",
+      "dataref": "thranda/starter_key1",
+      "value": 4,
+      "hold": 3
+    },
+    {
+      "kind": "value",
+      "label": "FUEL SELECT",
+      "dataref": "thranda/cockpit/actuators/FuelSwL",
+      "unit": "POSITION",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "write",
+      "label": "FUEL POS +",
+      "dataref": "thranda/cockpit/actuators/FuelSwL",
+      "value": null,
+      "step": "$1:2"
+    },
+    {
+      "kind": "write",
+      "label": "FUEL POS −",
+      "dataref": "thranda/cockpit/actuators/FuelSwL",
+      "value": null,
+      "step": "$-1:0"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "LIGHT/GND": [
+    {
+      "kind": "switch",
+      "label": "LANDING",
+      "dataref": "sim/cockpit/electrical/landing_lights_on",
+      "command": "sim/lights/landing_lights_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "STROBES",
+      "dataref": "sim/cockpit2/switches/strobe_lights_on",
+      "command": "sim/lights/strobe_lights_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "NAV LIGHTS",
+      "dataref": "sim/cockpit/electrical/nav_lights_on",
+      "command": "sim/lights/nav_lights_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "PITOT HEAT",
+      "dataref": "sim/cockpit/switches/pitot_heat_on",
+      "command": "sim/ice/pitot_heat0_tog",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "PARK BRAKE",
+      "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+      "command": "sim/flight_controls/brakes_toggle_max",
+      "on": ">=0.5",
+      "off": "<0.5"
+    },
+    {
+      "kind": "write",
+      "label": "PANEL +",
+      "dataref": "sim/cockpit2/switches/instrument_brightness_ratio[0]",
+      "value": null,
+      "step": "$0.1:1"
+    },
+    {
+      "kind": "write",
+      "label": "PANEL −",
+      "dataref": "sim/cockpit2/switches/instrument_brightness_ratio[0]",
+      "value": null,
+      "step": "$-0.1:0"
+    },
+    {
+      "kind": "write",
+      "label": "DOME +",
+      "dataref": "sim/cockpit2/switches/instrument_brightness_ratio[2]",
+      "value": null,
+      "step": "$0.1:1"
+    },
+    {
+      "kind": "write",
+      "label": "DOME −",
+      "dataref": "sim/cockpit2/switches/instrument_brightness_ratio[2]",
+      "value": null,
+      "step": "$-0.1:0"
+    },
+    {
+      "kind": "switch",
+      "label": "CHOCKS",
+      "dataref": "thranda/views/chocks",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "switch",
+      "label": "HIDE YOKE",
+      "dataref": "sim/cockpit2/switches/door_open[2]",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "switch",
+      "label": "WINDOW",
+      "dataref": "sim/cockpit2/switches/door_open[1]",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "cmd",
+      "label": "AIRCRAFT PAD",
+      "command": "thranda/popup/1",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COCKPIT",
+      "command": "sim/view/3d_cockpit",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "COM": [
+    {
+      "kind": "value",
+      "label": "COM 1 ACTIVE",
+      "dataref": "sim/cockpit2/radios/actuators/com1_frequency_hz_833",
+      "unit": "MHz",
+      "fmt": "3.3",
+      "scalar": "0.001"
+    },
+    {
+      "kind": "value",
+      "label": "COM 1 STBY",
+      "dataref": "sim/cockpit2/radios/actuators/com1_standby_frequency_hz_833",
+      "unit": "MHz",
+      "fmt": "3.3",
+      "scalar": "0.001"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM 1 SWAP",
+      "command": "sim/radios/com1_standy_flip",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM1 MHz +",
+      "command": "sim/radios/stby_com1_coarse_up_833",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM1 MHz −",
+      "command": "sim/radios/stby_com1_coarse_down_833",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM1 kHz +",
+      "command": "sim/radios/stby_com1_fine_up_833",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM1 kHz −",
+      "command": "sim/radios/stby_com1_fine_down_833",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "value",
+      "label": "COM 2 ACTIVE",
+      "dataref": "sim/cockpit2/radios/actuators/com2_frequency_hz_833",
+      "unit": "MHz",
+      "fmt": "3.3",
+      "scalar": "0.001"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM2 MHz +",
+      "command": "sim/radios/actv_com2_coarse_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM2 MHz −",
+      "command": "sim/radios/actv_com2_coarse_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM2 kHz +",
+      "command": "sim/radios/actv_com2_fine_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COM2 kHz −",
+      "command": "sim/radios/actv_com2_fine_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "switch",
+      "label": "MON COM1",
+      "dataref": "sim/cockpit2/radios/actuators/audio_selection_com1",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "switch",
+      "label": "MON COM2",
+      "dataref": "sim/cockpit2/radios/actuators/audio_selection_com2",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "NAV": [
+    {
+      "kind": "value",
+      "label": "NAV 1 ACTIVE",
+      "dataref": "sim/cockpit2/radios/actuators/nav1_frequency_hz",
+      "unit": "MHz",
+      "fmt": "3.2",
+      "scalar": "0.01"
+    },
+    {
+      "kind": "value",
+      "label": "NAV 1 STBY",
+      "dataref": "sim/cockpit2/radios/actuators/nav1_standby_frequency_hz",
+      "unit": "MHz",
+      "fmt": "3.2",
+      "scalar": "0.01"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV 1 SWAP",
+      "command": "sim/radios/nav1_standy_flip",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV1 MHz +",
+      "command": "sim/radios/stby_nav1_coarse_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV1 MHz −",
+      "command": "sim/radios/stby_nav1_coarse_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV1 kHz +",
+      "command": "sim/radios/stby_nav1_fine_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV1 kHz −",
+      "command": "sim/radios/stby_nav1_fine_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "value",
+      "label": "NAV 2 ACTIVE",
+      "dataref": "sim/cockpit2/radios/actuators/nav2_frequency_hz",
+      "unit": "MHz",
+      "fmt": "3.2",
+      "scalar": "0.01"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV2 MHz +",
+      "command": "sim/radios/actv_nav2_coarse_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV2 MHz −",
+      "command": "sim/radios/actv_nav2_coarse_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV2 kHz +",
+      "command": "sim/radios/actv_nav2_fine_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NAV2 kHz −",
+      "command": "sim/radios/actv_nav2_fine_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "switch",
+      "label": "MON NAV1",
+      "dataref": "sim/cockpit2/radios/actuators/audio_selection_nav1",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "switch",
+      "label": "MON NAV2",
+      "dataref": "sim/cockpit2/radios/actuators/audio_selection_nav2",
+      "command": "",
+      "on": "1",
+      "off": "0",
+      "write": true
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "GPS": [
+    {
+      "kind": "cmd",
+      "label": "DIRECT TO",
+      "command": "sim/GPS/g430n1_direct",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "FLIGHT PLAN",
+      "command": "sim/GPS/g430n1_fpl",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "PROCEDURE",
+      "command": "sim/GPS/g430n1_proc",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "MENU",
+      "command": "sim/GPS/g430n1_menu",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "ENTER",
+      "command": "sim/GPS/g430n1_ent",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CLEAR",
+      "command": "sim/GPS/g430n1_clr",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CURSOR",
+      "command": "sim/GPS/g430n1_cursor",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CDI",
+      "command": "sim/GPS/g430n1_cdi",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "RANGE +",
+      "command": "sim/GPS/g430n1_zoom_in",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "RANGE −",
+      "command": "sim/GPS/g430n1_zoom_out",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "INNER +",
+      "command": "sim/GPS/g430n1_page_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "INNER −",
+      "command": "sim/GPS/g430n1_page_dn",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "OUTER +",
+      "command": "sim/GPS/g430n1_chapter_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "OUTER −",
+      "command": "sim/GPS/g430n1_chapter_dn",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "AUTOPILOT": [
+    {
+      "kind": "switch",
+      "label": "AP ENGAGE",
+      "dataref": "sim/cockpit2/autopilot/servos_on",
+      "command": "sim/autopilot/servos_on",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "cmd",
+      "label": "AP OFF",
+      "command": "sim/autopilot/servos_fdir_off",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "switch",
+      "label": "HDG",
+      "dataref": "sim/cockpit2/autopilot/heading_status",
+      "command": "sim/autopilot/heading",
+      "on": ">=1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "NAV",
+      "dataref": "sim/cockpit2/autopilot/nav_status",
+      "command": "sim/autopilot/NAV",
+      "on": ">=1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "APR",
+      "dataref": "sim/cockpit2/autopilot/approach_status",
+      "command": "sim/autopilot/approach",
+      "on": ">=1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "REV",
+      "dataref": "thranda/autopilot/Annun_BC",
+      "command": "sim/autopilot/back_course",
+      "on": ">=0.5",
+      "off": "<0.5"
+    },
+    {
+      "kind": "switch",
+      "label": "ALT HOLD",
+      "dataref": "sim/cockpit2/autopilot/altitude_hold_status",
+      "command": "sim/autopilot/altitude_hold",
+      "on": ">=1",
+      "off": "0"
+    },
+    {
+      "kind": "value",
+      "label": "HDG BUG",
+      "dataref": "sim/cockpit2/autopilot/heading_dial_deg_mag_pilot",
+      "unit": "DEG",
+      "fmt": "3.0",
+      "scalar": "1"
+    },
+    {
+      "kind": "cmd",
+      "label": "HDG +",
+      "command": "sim/autopilot/heading_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "HDG −",
+      "command": "sim/autopilot/heading_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "HDG SYNC",
+      "command": "sim/autopilot/heading_sync",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "value",
+      "label": "ALTITUDE",
+      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+      "unit": "FT",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "HEADING",
+      "dataref": "sim/cockpit2/gauges/indicators/heading_vacuum_deg_mag_pilot",
+      "unit": "DEG",
+      "fmt": "3.0",
+      "scalar": "1"
+    },
+    {
+      "kind": "write",
+      "label": "AP TEST / HOLD",
+      "dataref": "thranda/autopilot/APTest",
+      "value": 1,
+      "hold": 0
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "INSTRUMENTS": [
+    {
+      "kind": "value",
+      "label": "IAS",
+      "dataref": "sim/cockpit2/gauges/indicators/airspeed_kts_pilot",
+      "unit": "KT",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "ALTITUDE",
+      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+      "unit": "FT",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "HEADING",
+      "dataref": "sim/cockpit2/gauges/indicators/heading_vacuum_deg_mag_pilot",
+      "unit": "DEG",
+      "fmt": "3.0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "VSI",
+      "dataref": "sim/cockpit2/gauges/indicators/vvi_fpm_pilot",
+      "unit": "FPM",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "GROUND SPD",
+      "dataref": "sim/cockpit2/gauges/indicators/ground_speed_kt",
+      "unit": "KT",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "BARO",
+      "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+      "unit": "INHG",
+      "fmt": "2.2",
+      "scalar": "1"
+    },
+    {
+      "kind": "cmd",
+      "label": "BARO +",
+      "command": "sim/instruments/barometer_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "BARO −",
+      "command": "sim/instruments/barometer_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "29.92",
+      "command": "sim/instruments/barometer_2992",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "DG SYNC",
+      "command": "sim/instruments/DG_sync_mag",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "FLAPS UP",
+      "command": "sim/flight_controls/flaps_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "FLAPS DOWN",
+      "command": "sim/flight_controls/flaps_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "value",
+      "label": "FLAPS",
+      "dataref": "sim/cockpit2/controls/flap_ratio",
+      "unit": "%",
+      "fmt": "0",
+      "scalar": "100"
+    },
+    {
+      "kind": "value",
+      "label": "PITCH TRIM",
+      "dataref": "sim/cockpit2/controls/elevator_trim",
+      "unit": "%",
+      "fmt": "0",
+      "scalar": "100"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "ENGINE": [
+    {
+      "kind": "value",
+      "label": "ENGINE RPM",
+      "dataref": "sim/cockpit2/engine/indicators/engine_speed_rpm[0]",
+      "unit": "RPM",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "OIL PRESS",
+      "dataref": "sim/cockpit2/engine/indicators/oil_pressure_psi[0]",
+      "unit": "PSI",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "OIL TEMP",
+      "dataref": "sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]",
+      "unit": "°C",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "FUEL PRESS",
+      "dataref": "sim/cockpit2/engine/indicators/fuel_pressure_psi[0]",
+      "unit": "PSI",
+      "fmt": "1.1",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "FUEL FLOW",
+      "dataref": "sim/cockpit2/engine/indicators/fuel_flow_kg_sec[0]",
+      "unit": "KG/H",
+      "fmt": "1.1",
+      "scalar": "3600"
+    },
+    {
+      "kind": "value",
+      "label": "TANK 1",
+      "dataref": "sim/cockpit2/fuel/fuel_quantity[0]",
+      "unit": "KG",
+      "fmt": "1.1",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "TANK 2",
+      "dataref": "sim/cockpit2/fuel/fuel_quantity[1]",
+      "unit": "KG",
+      "fmt": "1.1",
+      "scalar": "1"
+    },
+    {
+      "kind": "value",
+      "label": "FUEL SELECT",
+      "dataref": "thranda/cockpit/actuators/FuelSwL",
+      "unit": "POSITION",
+      "fmt": "0",
+      "scalar": "1"
+    },
+    {
+      "kind": "switch",
+      "label": "FUEL PUMP",
+      "dataref": "sim/cockpit2/engine/actuators/fuel_pump_on[0]",
+      "command": "sim/fuel/fuel_pump_1_tog",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "switch",
+      "label": "CARB HEAT",
+      "dataref": "sim/cockpit2/engine/actuators/carb_heat_ratio[0]",
+      "command": "sim/engines/carb_heat_toggle",
+      "on": ">=0.5",
+      "off": "<0.5"
+    },
+    {
+      "kind": "cmd",
+      "label": "TRIM UP",
+      "command": "sim/flight_controls/pitch_trim_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "TRIM DOWN",
+      "command": "sim/flight_controls/pitch_trim_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "write",
+      "label": "ANNUN TEST",
+      "dataref": "thranda/annunciators/AnnunTest",
+      "value": 1,
+      "hold": 0
+    },
+    {
+      "kind": "value",
+      "label": "BAT VOLTS",
+      "dataref": "sim/cockpit2/electrical/battery_voltage_indicated_volts[0]",
+      "unit": "V",
+      "fmt": "1.1",
+      "scalar": "1"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "XPDR": [
+    {
+      "kind": "value",
+      "label": "SQUAWK",
+      "dataref": "sim/cockpit/radios/transponder_code",
+      "unit": "CODE",
+      "fmt": "4.0",
+      "scalar": "1"
+    },
+    {
+      "kind": "switch",
+      "label": "XPDR OFF",
+      "dataref": "sim/cockpit/radios/transponder_mode",
+      "command": "sim/transponder/transponder_off",
+      "on": "0",
+      "off": ">=1"
+    },
+    {
+      "kind": "switch",
+      "label": "STANDBY",
+      "dataref": "sim/cockpit/radios/transponder_mode",
+      "command": "sim/transponder/transponder_standby",
+      "on": "1",
+      "off": ">=0"
+    },
+    {
+      "kind": "switch",
+      "label": "XPDR ON",
+      "dataref": "sim/cockpit/radios/transponder_mode",
+      "command": "sim/transponder/transponder_on",
+      "on": "2",
+      "off": ">=0"
+    },
+    {
+      "kind": "switch",
+      "label": "XPDR ALT",
+      "dataref": "sim/cockpit/radios/transponder_mode",
+      "command": "sim/transponder/transponder_alt",
+      "on": "3",
+      "off": ">=0"
+    },
+    {
+      "kind": "cmd",
+      "label": "IDENT",
+      "command": "sim/transponder/transponder_ident",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "1000 +",
+      "command": "sim/transponder/transponder_thousands_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "1000 −",
+      "command": "sim/transponder/transponder_thousands_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "100 +",
+      "command": "sim/transponder/transponder_hundreds_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "100 −",
+      "command": "sim/transponder/transponder_hundreds_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "10 +",
+      "command": "sim/transponder/transponder_tens_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "10 −",
+      "command": "sim/transponder/transponder_tens_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "1 +",
+      "command": "sim/transponder/transponder_ones_up",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "1 −",
+      "command": "sim/transponder/transponder_ones_down",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ],
+  "TOOLS": [
+    {
+      "kind": "cmd",
+      "label": "CHECKLIST",
+      "command": "bgood/xchecklist/toggle_checklist",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CHECK ITEM",
+      "command": "bgood/xchecklist/check_item",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "NEXT CHECK",
+      "command": "bgood/xchecklist/next_checklist",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "PREV CHECK",
+      "command": "bgood/xchecklist/prev_checklist",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CAM HOME",
+      "command": "SRS/X-Camera/Home_Camera",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CAM NEXT",
+      "command": "SRS/X-Camera/Next_Camera",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "CAM PREV",
+      "command": "SRS/X-Camera/Previous_Camera",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "COCKPIT",
+      "command": "sim/view/3d_cockpit",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "EXTERNAL",
+      "command": "sim/view/chase",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "GPS POPUP",
+      "command": "sim/GPS/g430n1_popup",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "switch",
+      "label": "PAUSE",
+      "dataref": "sim/time/paused",
+      "command": "sim/operation/pause_toggle",
+      "on": "1",
+      "off": "0"
+    },
+    {
+      "kind": "cmd",
+      "label": "VIEW 1",
+      "command": "SRS/X-Camera/Select_View_ID_1",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "VIEW 2",
+      "command": "SRS/X-Camera/Select_View_ID_2",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "cmd",
+      "label": "VIEW 3",
+      "command": "SRS/X-Camera/Select_View_ID_3",
+      "sub": "PRESS"
+    },
+    {
+      "kind": "nav",
+      "label": "HOME",
+      "target": "HOME"
+    }
+  ]
+}
