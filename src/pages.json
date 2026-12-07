@@ -58,5 +58,10 @@
     "id": "8A648D3E-83CE-4133-8D8E-9FC20E99BDA0",
     "file": "tools.json",
     "name": "TOOLS"
+  },
+  {
+    "id": "DC1E2529-5145-4A5B-BCAE-6F2710842E3C",
+    "file": "tools-2.json",
+    "name": "TOOLS 2"
   }
 ]

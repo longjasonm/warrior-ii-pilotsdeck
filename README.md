@@ -86,3 +86,7 @@ Use Issues to record each bug and a branch per fix. The included GitHub Actions 
 - Built for simulation only, not real aircraft operation. User confirmation of baseline operation does not establish full coverage. Test ignition, fuel selector, ground equipment, autopilot, transponder and radio scaling separately.
 
 PilotsDeck upstream: https://github.com/Fragtality/PilotsDeck
+
+### Custom button artwork
+
+Open [`tools/button-maker/index.html`](tools/button-maker/index.html) locally in your browser (double-click in File Explorer). Create matching 144 × 144 switch, command, navigation or blank PNGs without installing any software. See [button maker instructions](tools/button-maker/README.md) for the live PilotsDeck artwork and import workflow.
