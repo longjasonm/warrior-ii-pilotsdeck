@@ -1,0 +1,287 @@
+diff --git a/README.md b/README.md
+index 07e48e2..ef9bff3 100644
+--- a/README.md
++++ b/README.md
+@@ -98,3 +98,7 @@ Use Issues to record each bug and a branch per fix. The included GitHub Actions
+ - Built for simulation only, not real aircraft operation. User confirmation of baseline operation does not establish full coverage. Test ignition, fuel selector, ground equipment, autopilot, transponder and radio scaling separately.
+ 
+ PilotsDeck upstream: https://github.com/Fragtality/PilotsDeck
++
++### Custom button artwork
++
++Open [`tools/button-maker/index.html`](tools/button-maker/index.html) locally in your browser (double-click in File Explorer). Create matching 144 × 144 switch, command, navigation or blank PNGs without installing any software. See [button maker instructions](tools/button-maker/README.md) for the live PilotsDeck artwork and import workflow.
+diff --git a/tools/button-maker/README.md b/tools/button-maker/README.md
+new file mode 100644
+index 0000000..912b2f6
+--- /dev/null
++++ b/tools/button-maker/README.md
+@@ -0,0 +1,15 @@
++# Warrior II button artwork maker
++
++Double-click `index.html` in Windows File Explorer. The page runs locally in your browser without npm, a server or internet access. Enter a label and a lowercase filename slug, choose the switch, command, navigation or empty frame style, and save each PNG. Check Blank label to use the existing switch or command art without lettering. The individual blank PNGs are also provided for editing in any graphics editor. All artwork is 144 × 144; the existing switch bodies and borders are reused, while browser text may vary slightly by platform.
++
++For a switch named `red_flashlight`, save the three `switch_red_flashlight_{off,on,unknown}.png` images to the **live** PilotsDeck `Images/WarriorII` directory (not the Stream Deck profile's image directory). In Stream Deck, duplicate a working Dynamic Button and change its binding and image settings. For a binary DataRef, use 0 for off and 1 for on; the unknown artwork is optional if supported by your action. Test both directions in X-Plane. This tool does not create or change simulator bindings.
++
++Export the profile and run the importer with your live WarriorII image folder:
++
++```powershell
++npm run import -- "./imports/Warrior.streamDeckProfile" --assets "C:/path/to/Images/WarriorII"
++npm run import -- "./imports/Warrior.streamDeckProfile" --assets "C:/path/to/Images/WarriorII" --apply
++npm test
++```
++
++If the binding is not in the verified catalog, also provide the relevant DataRefTool export with `--datarefs` or `--commands` as documented in the main README. Review the resulting source diff before committing. Do not commit sample artwork unless it is actually used by the profile.
+diff --git a/tools/button-maker/blank.png b/tools/button-maker/blank.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e293a596493ca1789eb66443a123d893893ea7a
+GIT binary patch
+literal 716
+zcmeAS@N?(olHy`uVBq!ia0vp^6F``Q2}owBl)h(RV4Cdd;uumf=j{!{EG9<@hllqk
+zFmnhAe34t3qmp}S&ZSFXIctjexuxGvNIILc$#}Qng57o%>o1i~Otk+OdH3X(RKa5}
+zGvBb@_+Pc}*^=$w`>WR<R!Z7__fO@yCF$N*GS^f+u{v0^_Wa?0-?}#~x_;Ga?>nQ_
+z&8oU9+w?bvp4Cd|4eQP_i@%p%S@yEV>RG<@wo7Yx!?H|6)~???J3Q|Bs+;;7Ugg~E
+zn3`t)|M02%EqTq0L*l;8S@!q1W$*QzeI?Q|OFzGyapu(Bb^n$)uPr=%HY)bOo@(11
+zUawoC+QQE&Y@K4ApB;{mXgVmwGc92QOS7tk&cOsuHgAIwFBHmXJ-=`B&!QhoBktww
+zvzg!b^dt9;yxpB0*RNJxaJ?yNs=*sjlH195b4O`!_>_dq6DHEDV^-h!TzBBog{8YD
+zyj?eSy6y5xE&C6C-xRjKi}RiQ^7Nw8d$)hPyVS^i`{}s-c=dIuHLJox4nDfA!(}GD
+zV9VjDQ5RXoW=5Vc3;B6=#VS$Tgpaq+w5{>h{&g_u6mM{U@GC8Y>Nzz(xL<Qy-kSW4
+UU!vX!m`WKuUHx3vIVCg!03IbXa{vGU
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/button-maker/command.png b/tools/button-maker/command.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..671e61db7c7a8bd7a2f5619ed9f721cb23bbb47a
+GIT binary patch
+literal 2944
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/button-maker/index.html b/tools/button-maker/index.html
+new file mode 100644
+index 0000000..f564a49
+--- /dev/null
++++ b/tools/button-maker/index.html
+@@ -0,0 +1,7 @@
++<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Warrior II Button Maker</title><style>body{font:16px system-ui;background:#18212a;color:#e8eef4;max-width:850px;margin:40px auto;padding:0 20px}label{display:block;margin:14px 0}input,select,button{font:inherit;padding:8px;border-radius:6px}button{cursor:pointer}#previews{display:flex;flex-wrap:wrap;gap:18px;margin:24px 0}canvas{display:block;width:144px;height:144px}small{color:#b5c8d6}article{text-align:center}article button{margin-top:8px}</style>
++<h1>Warrior II Button Maker</h1><p>Offline artwork editor — creates 144 × 144 PNGs matching the existing profile. No installation or server required.</p>
++<label>Label <input id="label" value="RED FLASHLIGHT" maxlength="36"></label><label>Filename slug <input id="slug" value="red_flashlight" pattern="[a-z0-9_]+"></label><label>Style <select id="style"><option value="switch">Dynamic switch (ON / OFF / unknown)</option><option value="command">Command (PRESS)</option><option value="navigation">Navigation (OPEN)</option><option value="blank">Empty frame</option></select></label><label><input type="checkbox" id="blank"> Blank label (for custom artwork)</label><div id="previews"></div><p><small>Save each PNG into the live PilotsDeck Images/WarriorII folder, then import with --assets pointing to that folder. The generator creates artwork only, not simulator bindings.</small></p><script src="templates.js"></script><script>
++const $=id=>document.getElementById(id), images={};
++function render(){const type=$('style').value,slug=$('slug').value.trim(),valid=/^[a-z0-9_]+$/.test(slug),label=$('blank').checked?'':$('label').value.trim().toUpperCase();$('previews').replaceChildren();for(const state of type==='switch'?['off','on','unknown']:[type]){const article=document.createElement('article'),canvas=document.createElement('canvas');canvas.width=canvas.height=144;const ctx=canvas.getContext('2d');ctx.drawImage(images[state],0,0);ctx.fillStyle='#edf1f4';ctx.textAlign='center';ctx.textBaseline='middle';let size=type==='switch'?21:24;do{ctx.font=`bold ${size}px Arial, sans-serif`;if(ctx.measureText(label).width<=124||size<=7)break;size--}while(true);ctx.fillText(label,72,type==='switch'?20:32,124);const filename=(type==='switch'?'switch_':type==='command'?'cmd_':type==='navigation'?'nav_':'custom_')+slug+(type==='switch'?'_'+state:'')+'.png';const button=document.createElement('button');button.textContent='Save '+state;button.disabled=!valid;button.onclick=()=>{const a=document.createElement('a');a.download=filename;a.href=canvas.toDataURL('image/png');a.click()};article.append(canvas,button);$('previews').append(article)}}
++Promise.all(Object.entries(templates).map(([key,src])=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{images[key]=im;resolve()};im.onerror=reject;im.src=src}))).then(()=>{for(const id of ['label','slug','style','blank'])$(id).addEventListener('input',render);render()});
++</script></html>
+diff --git a/tools/button-maker/navigation.png b/tools/button-maker/navigation.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..53ac6d4b64ff2b7070a99ed7925df20bba9f2580
+GIT binary patch
+literal 1616
+zcmcgtYd8}M7^c&4TU(NB!>C#08g`0eY0IS@Yb?s84oj@X<m8fsNF~eMO~jh!aum9_
+z%-qj<klV;*=I)7TbA2qgksSRz|IV-T<NdzxdA{fS@xJf#d@t1zZwFLRRgjXB0%Ffw
+zU)=4<KOwhgw~`SdOHxuYV5~LT`EJg_m>=$nkNU@Dt3chUfxy0&6#sTOhleiQE6)W!
+zI>kVYq*L6=T8n+C4UQ8+{R?$<t~AxOW`mw4AEQ`*j}|$3wKzGsNpGZa0$3#kT}s0M
+ze9oe0<NIKsuQ?e;E8_2A_b1H!I&N-NFi{T77s-ZQ8MPUT%*D7>sZR@Z#db8mG9*Pq
+z7S3W9mUn0z1bbs2Ih82D!HT$IzJRas1AXLN!J$jD(`QLD#MdfCEM_~&m$avlEGjBn
+z2up!#h`$E!^LwjDu|=XX3HC30QR)ieE$c)56!}ciD8{6d%-%qCa&($ZA!)RL+6>#B
+zW;ce%(3+*eLz6ZU<T8&|%#dV($jv89vy7}DXX+naKoeYS(x9=TqnHQUQ2Y;50I_oq
+zq+F`SAll@AA5#JIt@3L-hx4t8PgO#ZZhu$cOL*SW79O4j_3Z+jim|&PN$Ek)YvVKk
+zZ6g~iYum~5-mBF`N{va$f&xy4aa)PD>V?nyiPph&4NnE)V-}f8TF7Y0l$XrAX4gz<
+z3U)I4@rqS}9kORUPfKSwA-fF{3uQ-Owqbh)#n)m@07#k}hG+cwB+Mi#H29nD%v8@~
+zC>z18lp_u|3E<JM-hYBe>)!5xOPj$6T^t{<TReh!ZNB3C477y|?bjCVyZ+iHFlLz#
+zm*=|rrBH~YmFM-|UCOl)N0)*OQ)O}bO)l|Yr1P%eOLiB=lW%Rx9+bxXXR(zw&7uVP
+zg>>h|n$W%hT8X+?a<xmX5$LhF#1S$W1khmUh6MO)HofBvvm5z2@aj%|)%5qGspDe~
+zeE04g_4&EpA1m1zL6N0AYj3wS@x0p70fOC>sDt6(bB|v2j6)nK$=U9%PbXCZS0ctD
+z=gAQf7=FV;9}7P~yuE57jPXKTWY>iY8;_cPY#m>)DLS_vpkMzNvEx;!r>5F%a+K;9
+z>hF4?z?D1raBZ!vdmqv{_FlXnH+oCh*!7KPo)M-&LB77dkuN{zom!&IFxFt<AV?B3
+zo3Y^Mr_FklpD)|4A-_#cHE7!}u!OR2+nJ-eySE`~0IG19uNeUVv?q)YWm!c@sBw!U
+zn?#HkYuQ7i%Dy`J7H{7&^=h8hc$SD&w!oerrSG>;kgq|IribYO4FP9u4J&{gXx2e^
+zdr#B0w~`h;ZeGsbF<zgnPj%|^h}imNb@oX>gQdxg^IQBx&gSw(2gy`;J9BVkP4w!|
+zhS*lbF-UW>Zq#NgcoL<QW>CPdrIN?zVDk&k0iJ8flE(5%PF-29@Q4o*em5p2Az|Z&
+zLye(*cx~WnqeMb|Pgu3x*>%hE;NnZJKFTm*Hc=~mrha@J@U?gjbZP#+p8EA9N=!`H
+z=$pB7R&PgKGaCywii3ddA6-+AhDCC<;hQ13QTK1*QFn(<RZt#IganLu1i6fF9s>Pj
+zDLTv=K<c1wxzwEa)>AK==5*1i7kNjc$N^VIOEN#L>hNT}dRMzK9`nh%iB@_pk`_1G
+zrKZ{V&Al!0qu2}#yT57(4@^jm2!AgM=YhXE_WGYTs;mk=5k<132xsYyJDfY~vES)Q
+zmaOKXK!Fk=#2<EGHKg(&fsN`GK@yia$ug`8*3-D*=Uu6-_Ha|+zn+MxbkOP8@`bP-
+zO@&?+VFz6kH#DWc6^U>jK7LJ^jBP^1`=h)55OVvmGUcuXeA72!@x<ADr-yDUNX8X+
+z)tzeV6AM_I)gy6oH^5qq<;a1^d%7ZSYbP$!T)8^f>4S4Tjw{T7LI)j{FIrX6+?C~M
+zzmfK`$pvFxnZ5)?V|U+JmfK-N1yG?(wNSYUYltvL;LRl+B|Fl-ddEUBo}8fFq>#ee
+L;H}?ah%x^FL<<I}
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/button-maker/off.png b/tools/button-maker/off.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..8e29901603e76ec9db03fbb6754966a078c83576
+GIT binary patch
+literal 1664
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/button-maker/on.png b/tools/button-maker/on.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..5866778929e0a48a5245c6a2a44147583e39dcde
+GIT binary patch
+literal 1796
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/button-maker/templates.js b/tools/button-maker/templates.js
+new file mode 100644
+index 0000000..8f49efe
+--- /dev/null
++++ b/tools/button-maker/templates.js
+@@ -0,0 +1 @@
++const templates = {"blank": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAIAAABoJHXvAAACk0lEQVR4nO3YMWoCQRhA4d+QAwgSEPQeqWwkbcqc0tJWbKxyDwsb75BizWSyM7sxoLs+eK/SdZFhP/5Z3cn0ZRHG6WnsBdj/er7mpLf3j3uvwyJit938ec6kZ0vUaax65DrBcq3Pw/72i7Ki19U6ve4yq4MlLamGL7FVzSpgjVaLajZf3md5dul8OuZvG7bSrA1WajVUra+zm1de56rZL7DqbNmIlWY//8PK34Rug6NUXvacpv3HOY3XbL50Gxyl8+mYzMrdrv6kQ61xy81aXcC8ez1sDUraFSsT5ng9Ql1D5sNfWILBEgyWYLAEgyUYLMFgCQZLMFiCwRIMlmCwBIMlGCzBYAkGSzBYgsESDJZgsASDJRgswWAJBkswWILBEgyWYLAEgyUYLMFgCQZLMFiCwRIMlmCwBIMlGCzBYAkGSzBYgsESDJZgsASDJRgswWAJBkswWILBEgyWYLAEgyUYLMFgCQZLMFiCwRIMlmCwBIMlGCzBYAkGSzBYgsESDJZgsASDJRgswWAJBkswWILBEgyWYLAEgyUYLMFgCQZLMFiCwRIMlmCwBIMlGCzBYAkGSzBYgsESDJZgsASDJRgswWAJBkswWILBEgyWYLAEgyUYLMFgCQZLMFiCwRIMlmCwBIMlGCzBYAkGSzBYgsESDJZgsASDVQE7n46z+XL4pVjebL48n47l8QvYbruJiNfVetBF2RU1KA1QdG2JDtm4dY1XlGBpyDQbq1yr3PN+wNLQpbqQ7a6Vlz2neSo/8E72ILXuXk2T6cuidd7b+0dEfB72+UG3x3vXGqyqVlTB4tssCjYboLTDlVrRBRaZWcg2VPnNqKoVPWDx28yGrEsr+sFSyg1Tj1PqKjB7nHz4C+sLOdqT9g8YfzIAAAAASUVORK5CYII=", "command": "data:image/png;base64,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", "navigation": "data:image/png;base64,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", "off": "data:image/png;base64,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", "on": "data:image/png;base64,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", "unknown": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAIAAABoJHXvAAAEcElEQVR4nO3dMUtbURjG8ddSinSpkAoBnfwE3SSDICIuJeAiCB1apM7d+iHcOluEDgVBCkLoIhIEB/FLOGXIYIYuRTp1OHo83nPu9XpNzvs+5PlPrbXhzfnl3HtN02Rmbn5BGE4vtAdgT+tlnW9a725Neg4mIqe9o0e/Z6bikEgnrSrkSsFCrcvz/viHYlHLK2v+12VmaTCvRar8ebakWQLMaRWoWu3FyYzHbhsNB+FvHVtsVgSLtRxV4ebY2IvXOWn2ACy5t5hisdn9z2HxNSEPgyrFyx7SFH9w9tur1V7kYVCl0XDgzeKjXfqZDmrpFpoVugXj2ctsDsUfFRM7jNvLQmWbjE/+gkUwsAgGFsHAIhhYBAOLYGARDCyCgUUwsAgGFsHAIhhYBAOLYGARDCyCgUUwsAgGFsHAqvX/wzLUWd3QHuHxLs5OtEcwAAZB5XKj6rJpgoVUvcMDxUlq1t3eEW02NTCvBUHlcqN6NhUznYsORC2fn1nlYK4ABq3lUjRTu6zH1XJpzZ/7HOYekhX39up4N+M4tVra3E9+vXd40N3eyXwy07+s9xmkcrnBytgylxWsYnt5rbWvFzlHqlN/ryMiV8e7sVn+TWbiqSnLWhJMZeEYYALMZVPLZWc2fTD3sLWzImW5CdU3mT4Ye1IEA4tgYBEMLIKBRTCwCAYWwcAiGFgEA4tgYBEMLIKBRTCwCAYWwcAiGFgEA4tgYBEMLIKBRTCwCAaWodfWF/rw+aPuAD+//9AdIJnRHaauZWSGOItgdlbKziQ+c2DW1sjaPObAWHUEA4tgYBEMLIKBRTCwCAYWwcAiGFgEA4tgYBEMLIKBRTCwCAaWOTBr/zBvbR5zYGJpjexM4rMIJjZWysIMcfqvmlra3L863u3vdQpv6GZtvdzbXKq/L6mhHeZWxGZ2ZjMB5h+2dtYlzE+lvr0k8yHx4uyks7rR3d6J3/bXHRjFqpmUaLlPiZjSd9V2K6L+lp9xFjaWLzdYxSZzmVqd6vJvL1E8h7l7i5vW/Apg/iGJa+Ynz/8BRzo7DNpMUUsULzrcyUzu7j/EZ+eED6+p+8A3ubvPIRtE0/uRiq6QzXj80NL7LKwFRCaemmL1IxhYBAOLYGARDCyCgUUwsAgG1rN+cP5383dcc0xbr2ZfN/uLzXcYtZ5T49VrCEat59dsDZuAUWtcNVhJXnSARTCwCAYWwcAiGFgEA4tgYFl5TUez3r6ZPf32vv73r3/5ff3nZnLzZIg7DCzsHXb95+bdp1/aU2SNOwwsgoFFMLAIBlYCbDQctNqL+UdhYa324mg4iL9+C3baOxKR5ZW1rEOxGjkUByRlh8TqTdb49QisUNlKlm0vicH8JqPZpKujFR/z7sH8pvPRbHI9aW+FNDNz8wvhn613t0Tk8rwf3oSIlO1QNq7idS6cvVxFMEmZ+Ztjk6uwJZJakgSTOzOJ2FiG/Hkr1pIyMAnMhGy5Ci8xklpSASYPzVjOyrSkGsxHuTxVOPlqgTE78clfsP4DjvZ8lAE05sMAAAAASUVORK5CYII="};
+diff --git a/tools/button-maker/unknown.png b/tools/button-maker/unknown.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..a8ad739c41eb064dca064ffbf87122ae9f0b2d96
+GIT binary patch
+literal 1193
+zcmeAS@N?(olHy`uVBq!ia0vp^6F``Q2}owBl)h(RU@7o)aSW-L^Y*TxcXXh{v5(h-
+zx=L0~;9{KnhvlwHvx1VI>H{SX*{CJw?*3A|V-?-P$Lh%C^g>C9h5e(qMe2!!Ha%CX
+zQj02^d&Td*R{5U$ZTIA-|Jtn&&;ERRr`q>&N?Kl>qlBOS7WM@H*Qs;!qu%HFR`IDR
+zE#JG?eSiA0M-x2M*J?fSI_R|a^yhy++LHoLYiIwvo|=|vu-<jmpUQ1ZBAL!)imr%y
+zd-P<_@jPi>_J{eh(K%r(-CJcsA3nQrqx-sL<~IhNo!e(5ZM^ySeBwt_MgC^3qo?IA
+ziPRT-yS@5q+>^wBr56hxoPD%7_Sa0lte0Z5M0c@1zIi%_@2I?}uyxPv(@v?gd;I@3
+zxf*QXU=urdKuIEkg}FN+L6AqMsS&T>s;~bK8(oRKdqM8uN4;}?Tigv8*c_i0Eq=8r
+zv#B*??_uVno>|xK-V@9<Gc{Px3X-WZ6E&XO&F7*!e}3fCgmnyTYo7+01n*vR{Ay9=
+z+4;X^p2<xT{r>G$h52KPtx>n`_}A?%uefmc-pLxH%lp@Smt0b`^Wdo)M$<*tBvn_g
+z-MU`f(tTBM{d#4k@Z-BTM*j0nd$dyXbd-=!>O+YHrZcI*r&H6-Y7M?`*t%IMbtmUl
+z^O<%M)j>ph4l@|0ExdkB{MUz{i{CNW@Be>6R$=Bv*=6feQ`#)L6UxF)ol~(ZPPlgM
+z#4Vd=2O>&|v1OX2LH2)x{9L)>grv;gH$IOxbEuhxojSx*_-p+vp!fG%-Fy4Klq>&5
+zTJGLEw_{fA*I&6%_F34Gw6Zi~#%J=|%C4!N@n5=cugYh|kB{Cg*}UuG-Fuz)zg?G=
+zIJ#=)l#HGJoii?#UoF#K^l#eyLNT*x`sNWw)rx0E&3*MLUq8^MeP?y|>}!9x68<T6
+zW<OIu|DVy_%9`hvPoTGmzSW(RKJVVyA4z}S!oPmy?*ryLcb`|3cDej}V%NF}XDj|(
+zxb$0R4XcaVyje+Kl`#^`was+}|H?m?#}xZSuTP6N|J{AITw?3I;Kx_9Io#Ghzn;T8
+zyCE<;#x%k+uA~7yiA7fWx^KR>Z>H_vZ~OjzUtj;T_V4qwqR%NE);v0IWXt|Oe|C3y
+z{H@@WULYTuK*N}FOk}p)>i+4Tn7H=aqYR6V{dL@Bx2%OGKApOCjq^q+OA&UJ)b=B<
+ze6RiZ%CRQkrq{Gw{mz4b)E3`dvU;(o{O5NE|1A4_F{j8jGr!fuxcD>o!})8=x4S&~
+zv`7A4OUIPA0cPtSmFmse8{=x=IrHc2<jJcys7{KS#4_31xbsFt+n-A9Ym<x&IM1}?
+z?BvonoD>zrsK$Rb;@qh%OQg=Y@3aZE_?gvcX#MeI{Dyzbecx)PFq%9&3@m~eJYD@<
+J);T3K0RXtGEtLQO
+
+literal 0
+HcmV?d00001
+
