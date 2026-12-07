@@ -1,0 +1,438 @@
+diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md
+new file mode 100644
+index 0000000..bd652d4
+--- /dev/null
++++ b/.github/pull_request_template.md
+@@ -0,0 +1,20 @@
++## What changed and why?
++
++<!-- Include issue number, affected pages/keys, and expected behavior. -->
++
++## Live simulator testing
++
++<!-- X-Plane and PilotsDeck versions; aircraft state; key press and cockpit-to-Deck feedback; known limitations. -->
++
++## New bindings or artwork
++
++<!-- List new DataRefs/commands verified in DataRefTool, added assets, or write None. -->
++
++## Checklist
++
++- [ ] Edited against the current source build, exported and synchronized changes with the importer (or reviewed manual source edits).
++- [ ] Reviewed the complete source diff, including page ordering and navigation.
++- [ ] `npm test` passes.
++- [ ] `npm run build` passes.
++- [ ] Tested the relevant controls and rebuilt profile in X-Plane; noted any untested behavior above.
++- [ ] No raw profile exports, logs, aircraft files, personal metadata or unauthorized graphics included.
+diff --git a/.gitignore b/.gitignore
+index e897475..f05e107 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -8,3 +8,6 @@ Thumbs.db
+ *.tmp
+ *.bak
+ private/
++
++# Raw local UI exports (import into src/ before committing)
++imports/
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 9a5162a..d5ca3a3 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## Unreleased — development tooling
++
++- Add a dependency-free Stream Deck export importer with dry-run preview, explicit apply, page reconciliation, image synchronization and staged validation.
++- Preserve repository release/device metadata and external artwork; optionally import explicitly supplied custom PNGs and verified runtime binding names.
++- Add round-trip importer regression tests and a Stream Deck-first contributor workflow. No simulator profile actions or graphics changed in this tooling update.
++
+ ## 0.2.1 — 2026-12-06
+ 
+ - First user-confirmed functioning standalone import and profile operation.
+diff --git a/README.md b/README.md
+index c664f8a..07e48e2 100644
+--- a/README.md
++++ b/README.md
+@@ -28,25 +28,37 @@ The `dist/` folder contains the standalone `.streamDeckProfile`, complete `.ppp`
+ | `src/page-images/` | Stream Deck navigation and cached page images |
+ | `src/pilotsdeck-assets/Images/WarriorII/` | 225 original PNG assets |
+ | `scripts/build.mjs` | Dependency-free Node.js packaging and static checks |
++| `scripts/import.mjs` | Preview and synchronize native Stream Deck exports |
++| `scripts/zip.mjs` | Shared ZIP32 reader and writer |
++| `scripts/import.test.mjs` | Round-trip import regression tests |
++| `docs/CONTRIBUTING.md` | Stream Deck-first workflow and pull requests |
+ | `docs/baseline/` | Original mapping, layout, notes and observed binding-name fixture |
+ | `releases/v0.2.1/` | Exact original, unchanged distribution files for recovery |
+ | `docs/TESTING.md` | Manual simulator regression checklist |
+ 
+ The page JSON is authoritative. `docs/baseline/layout-v0.2.json` and its CSV are historical records, not build inputs for individual actions. Edit the appropriate `src/pages/` JSON rather than the historical layout. `dist/bindings-current.csv` is generated from actual action settings every build. Coordinates are zero-based `column,row`; `0,0` is the top-left key. Navigation and action IDs are intentionally preserved. The build preserves the complete working v11 schema rather than trying to reconstruct it from defaults.
+ 
+-## Make a change
++## Make a change in Stream Deck (recommended)
++
++Stream Deck is the visual editor; X-Plane is the live test environment; Git tracks the authoritative JSON and images. Use a branch per fix, starting with the latest source build.
+ 
+ ```sh
+ git switch -c fix/issue-description
+-# Edit the appropriate src/pages/*.json file and any affected images.
++# Edit buttons in Stream Deck and test them in X-Plane.
++# Export the entire edited profile from Stream Deck Preferences > Profiles.
++npm run import -- "path/to/Warrior.streamDeckProfile"
++npm run import -- "path/to/Warrior.streamDeckProfile" --apply
+ npm test
+ npm run build
+ git diff
++git status --short
+ ```
+ 
+-For example, a battery fix belongs in `src/pages/home.json`, key `0,0`, under `Settings.settingsModel`. `Address` controls the displayed value, `AddressAction` is the command/write target, and `OnState`/`OffState` govern dynamic graphics. Do not blindly substitute one field for another. Test both pressing a key and clicking the cockpit switch. Duplicated switches on START and HOME may need matching edits. `AddressMonitor` is retained as-is from the baseline, including inherited values; verify whether any mismatch matters before changing it.
++The first import is a dry run: it reports moves, additions, deletions, changed settings and files, then runs the same static checks used for building. The second applies the validated changes. Existing page IDs and filenames are preserved when possible; release version, repository profile ID, device metadata and baseline artwork are not replaced by the export. `--apply` is intentionally required. Importing an export does not change the installed Stream Deck profile or simulator.
++
++New external PilotsDeck artwork and previously unseen bindings may need `--assets`, `--datarefs` or `--commands`. See [contributor workflow](docs/CONTRIBUTING.md) for exact commands, new/deleted pages, limitations and PR instructions. Keep full runtime exports and raw profile exports outside Git (or under ignored `imports/`). Commit source changes, not rebuilt binary packages.
+ 
+-If editing in the Stream Deck UI, export the changed profile first, back up the repo, then open the export as a ZIP archive (copy it and rename the copy to `.zip` if needed). Locate the intended page manifest by `Name` and compare the action settings to the corresponding source JSON. Copy the specific changed settings (and any new artwork) rather than blindly replacing every manifest or UUID. Exported profiles may have changed IDs or machine-specific metadata. Keep `src/pages.json`, `src/profile.json`, folder targets and page indices consistent. There is no automated UI-to-source sync in this version.
++Manual JSON edits are also supported. Coordinates are zero-based `column,row`; for example, HOME `0,0` is the battery. `Address` controls the displayed value, `AddressAction` is the command/write target, and `OnState`/`OffState` govern dynamic graphics. Do not blindly substitute one field for another. Test both pressing a key and clicking the cockpit switch. Duplicated switches on START and HOME may need matching edits. `AddressMonitor` is retained as-is, including inherited values; verify whether any mismatch matters before changing it.
+ 
+ ## Cut a release
+ 
+@@ -76,7 +88,7 @@ git push -u origin main
+ git push origin --tags
+ ```
+ 
+-Use Issues to record each bug and a branch per fix. The included GitHub Actions workflow validates pushes and pull requests; Issues has a simulator bug template. No GitHub repository has been created or pushed by ChatGPT.
++Use Issues to record each bug and a branch per fix. The included GitHub Actions workflow validates pushes and pull requests (including importer regression tests); Issues has a simulator bug template. No GitHub repository has been created or pushed by ChatGPT.
+ 
+ ## Scope, privacy and limitations
+ 
+diff --git a/docs/CONTRIBUTING.md b/docs/CONTRIBUTING.md
+new file mode 100644
+index 0000000..1f562fb
+--- /dev/null
++++ b/docs/CONTRIBUTING.md
+@@ -0,0 +1,92 @@
++# Contributing using Stream Deck as the IDE
++
++The source is the repository's page JSON and graphics, not the exported binary. The Stream Deck application is the recommended editor and X-Plane is the live test environment. The importer converts your tested visual changes back into source. Keep the simulator profile version at 0.2.1 until a new release is deliberately cut.
++
++## 1. Start from the current branch
++
++```sh
++git switch main
++git pull
++git switch -c fix/my-change
++npm test
++npm run build
++```
++
++Install the built standalone profile in Stream Deck (ensure required PilotsDeck assets are installed). Back up your current simulator-tested profile first; importing a profile with the same UUID may replace it. Confirm you are editing the correct profile, not the original C172 profile or a stale Warrior release.
++
++## 2. Edit and test visually
++
++Make the change in Stream Deck. Test with the Warrior loaded, stationary on the ramp. Check both key presses and cockpit-to-Deck feedback. For controls that write to aircraft systems, test safe simulator conditions and verify behavior in DataRefTool as needed. Record the bug, expected behavior, actual behavior and test result; source diffs capture the implementation.
++
++Export the full profile from Stream Deck Preferences > Profiles. Put the `.streamDeckProfile` file under a local `imports/` directory (ignored by Git), or anywhere else on disk. Do not export all profiles as a `.streamDeckProfiles` backup. The importer accepts one native ZIP32 `.streamDeckProfile` export, not a PPP or a profile backup.
++
++## 3. Preview and apply
++
++```sh
++npm run import -- "imports/Warrior.streamDeckProfile"
++npm run import -- "imports/Warrior.streamDeckProfile" --apply
++```
++
++Dry run is the default. It changes no repository source files. `--apply` repeats the staging and validation before synchronizing. If validation fails, no changes are applied. This is a source sync, not a three-way merge: it replaces the exported page configurations with the export's state. Commit or stash unrelated local source edits first, and always edit against a current build. A stale export can undo someone else's edits, so review the entire diff.
++
++The importer:
++
++- Matches pages by native UUID first, then a unique page name. Existing source filenames and page IDs remain stable; new pages get unique filenames. Rewrites folder targets and retains the incoming ordered-page list.
++- Reports action moves by ActionID when available, changes by key and changed model fields, additions/removals, and a list of changed files. Recreated IDs or actions moved between pages can appear as add/remove or changes rather than a move. Full Git diff is authoritative.
++- Synchronizes embedded page images; keeps external PilotsDeck assets unless explicitly supplied. The export may include regenerated cached images, which can cause image-only diffs.
++- Keeps the repository's device UUID, profile name, release version, profile directory, and current-page selection. Adds required plugin IDs from the export, but does not install or bundle those plugins.
++- Preserves complete native v11 settings (rather than reconstructing them), then validates with the existing build checker in a temporary copy.
++
++### New pages, renamed pages or deleted pages
++
++New pages are accepted automatically. Missing existing pages are rejected by default to guard against an incomplete or wrong export. For intentional deletions, repeat the dry run and apply with `--allow-delete-pages`. Remove any navigation links pointing to deleted pages in Stream Deck first.
++
++If a page was renamed *and* the export generated a different UUID, explicitly match it to its existing source file:
++
++```sh
++npm run import -- "imports/Warrior.streamDeckProfile" --map 12345678-1234-1234-1234-123456789abc=home.json
++```
++
++Replace that example UUID with the actual incoming page UUID (the archive's page folder name). Repeat `--map` for each required mapping. Repeat all flags when applying. `--map` is normally unnecessary.
++
++### New DataRefs or commands
++
++The repository's observed-bindings fixture is a subset of the original runtime exports. If you introduce a new binding, first confirm it with DataRefTool in the Warrior, then supply fresh runtime exports:
++
++```sh
++npm run import -- "imports/Warrior.streamDeckProfile" --datarefs "imports/drt_last_run_datarefs.txt" --commands "imports/drt_last_run_commandrefs.txt" --apply
++```
++
++Only referenced new names found in those files are added to the fixture. The complete runtime exports are not copied into source. Name presence is not proof of correct units, writable values or aircraft behavior. If static validation reports other problems, fix them in Stream Deck and export again; do not just bypass the checks.
++
++### New graphics
++
++A normal Stream Deck export contains embedded page images but does not necessarily include the PNGs stored by PilotsDeck. Keep your original art in the project's custom namespace, `Images/WarriorII/`. To bring in additional or modified custom PNGs, point to the installed `Images/WarriorII` directory (or a folder containing only the new/revised PNGs at the corresponding relative paths):
++
++```sh
++npm run import -- "imports/Warrior.streamDeckProfile" --assets "C:/path/to/Images/WarriorII" --apply
++```
++
++Use the actual installed directory on your machine. Assets are added or overwritten only when explicitly supplied; obsolete external art is not automatically deleted. If you change an existing image, test other buttons that use it. This option only supports PNGs under the WarriorII namespace. Third-party/custom assets in other namespaces, Lua scripts, profiles spanning multiple devices and root-level archive resources are not imported automatically. Unexpected archive members or unsupported manifest layouts fail rather than being silently discarded. Native v11 15-key Keypad profiles are the supported format; future Stream Deck or PilotsDeck schemas may need tooling updates.
++
++## 4. Review, rebuild and submit
++
++```sh
++npm test
++npm run build
++git status --short
++git diff
++# Review new files as well as tracked diffs.
++git add src docs/baseline/observed-bindings.json
++git commit -m "Fix: describe what changed and why"
++git push -u origin fix/my-change
++```
++
++Install and smoke-test the rebuilt package to catch differences between the visual edit and the distributable output. For new images, ensure the target installation has the new assets too. Open a pull request with:
++
++- Problem and expected behavior (page/key and relevant simulator conditions).
++- What was changed, including any new bindings or graphics.
++- Evidence of live X-Plane testing; note anything not tested.
++- Confirmation that `npm test` and `npm run build` pass.
++
++Do not submit raw aircraft files, logs, device identifiers from personal exports, unreviewed secrets, raw profile backups or third-party art without permission. Keep the repository private until upstream permissions and personal metadata have been reviewed. CI runs static checks and importer regression tests; it cannot run your aircraft or physical Stream Deck. Maintainers can tag a release after merging and validating in the simulator.
+diff --git a/package.json b/package.json
+index 698249a..d866b70 100644
+--- a/package.json
++++ b/package.json
+@@ -3,6 +3,12 @@
+   "version": "0.2.1",
+   "private": true,
+   "type": "module",
+-  "engines": {"node": ">=20"},
+-  "scripts": {"build": "node scripts/build.mjs", "test": "node scripts/build.mjs --check"}
++  "engines": {
++    "node": ">=20"
++  },
++  "scripts": {
++    "build": "node scripts/build.mjs",
++    "test": "node scripts/build.mjs --check && node --test scripts/import.test.mjs",
++    "import": "node scripts/import.mjs"
++  }
+ }
+diff --git a/scripts/build.mjs b/scripts/build.mjs
+index e557dd2..70e6462 100644
+--- a/scripts/build.mjs
++++ b/scripts/build.mjs
+@@ -1,7 +1,7 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+-import { deflateRawSync } from 'node:zlib';
++import { zip } from './zip.mjs';
+ import assert from 'node:assert/strict';
+ 
+ const root = fileURLToPath(new URL('../', import.meta.url));
+@@ -9,14 +9,6 @@ const read = p => fs.readFileSync(path.join(root,p));
+ const json = p => JSON.parse(read(p));
+ const encode = obj => Buffer.from(JSON.stringify(obj));
+ const walk = dir => fs.existsSync(path.join(root,dir)) ? fs.readdirSync(path.join(root,dir),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e => e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]) : [];
+-// ZIP32, UTF-8 names, fixed DOS date, no external package dependencies.
+-const table = Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?(0xedb88320^(n>>>1)):(n>>>1);return n>>>0;});
+-function crc32(data){let c=0xffffffff;for(const x of data)c=table[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+-function zip(entries){const local=[],central=[];let offset=0;const names=new Set();
+- for(const [name,data] of entries){assert(!names.has(name),`Duplicate ZIP entry ${name}`);names.add(name);const n=Buffer.from(name), b=Buffer.from(data), dir=name.endsWith('/'), z=dir?b:deflateRawSync(b,{level:9}), method=dir?0:8, crc=crc32(b);
+- const l=Buffer.alloc(30);l.writeUInt32LE(0x04034b50,0);l.writeUInt16LE(20,4);l.writeUInt16LE(0x800,6);l.writeUInt16LE(method,8);l.writeUInt16LE(33,12);l.writeUInt32LE(crc,14);l.writeUInt32LE(z.length,18);l.writeUInt32LE(b.length,22);l.writeUInt16LE(n.length,26);
+- const c=Buffer.alloc(46);c.writeUInt32LE(0x02014b50,0);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(0x800,8);c.writeUInt16LE(method,10);c.writeUInt16LE(33,14);c.writeUInt32LE(crc,16);c.writeUInt32LE(z.length,20);c.writeUInt32LE(b.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(dir?16:0,38);c.writeUInt32LE(offset,42);local.push(l,n,z);central.push(c,n);offset+=l.length+n.length+z.length;
+- }const cd=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt16LE(entries.length,8);end.writeUInt16LE(entries.length,10);end.writeUInt32LE(cd.length,12);end.writeUInt32LE(offset,16);return Buffer.concat([...local,cd,end]);}
+ const release=json('src/release.json'), profile=json('src/profile.json'), pages=json('src/pages.json'), fixture=json('docs/baseline/observed-bindings.json');
+ assert(/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(release.version),'Invalid release version');
+ assert.equal(json('package.json').version,release.version,'Keep package.json and src/release.json versions in sync');
+diff --git a/scripts/import.mjs b/scripts/import.mjs
+new file mode 100644
+index 0000000..0453b9d
+--- /dev/null
++++ b/scripts/import.mjs
+@@ -0,0 +1,75 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import os from 'node:os';
++import assert from 'node:assert/strict';
++import { isDeepStrictEqual as equal } from 'node:util';
++import { fileURLToPath } from 'node:url';
++import { spawnSync } from 'node:child_process';
++import { unzip, safeName } from './zip.mjs';
++
++const root=fileURLToPath(new URL('../',import.meta.url));
++const pretty=o=>JSON.stringify(o,null,2)+'\n';
++const readJSON=(dir,name)=>JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
++const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
++const norm=id=>{assert(typeof id==='string' && uuid.test(id),`Invalid page UUID: ${id}`);return id.toUpperCase();};
++const slug=name=>name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,64)||'page';
++const readFiles=(dir,base='')=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{assert(!e.isSymbolicLink(),`Symbolic links not supported: ${path.join(dir,e.name)}`); const rel=base+e.name;return e.isDirectory()?readFiles(path.join(dir,e.name),rel+'/'):[rel];}):[];
++function parseArgs(args){const o={maps:new Map(),apply:false,allowDelete:false};let file;
++ for(let i=0;i<args.length;i++){const a=args[i];if(a==='--help'||a==='-h')return {help:true};if(a==='--apply')o.apply=true;else if(a==='--dry-run')o.apply=false;else if(a==='--allow-delete-pages')o.allowDelete=true;else if(['--assets','--datarefs','--commands','--map'].includes(a)){assert(args[i+1]&&!args[i+1].startsWith('--'),`Missing argument for ${a}`);const v=args[++i];if(a==='--map'){const [id,f,...rest]=v.split('=');assert(!rest.length&&/^[a-z0-9-]+\.json$/.test(f??''),'Use --map PAGE_UUID=existing-page.json');o.maps.set(norm(id),f);}else o[a.slice(2)]=path.resolve(v);}else {assert(!a.startsWith('-')&&!file,`Unexpected argument: ${a}`);file=path.resolve(a);}}
++ assert(file,'Supply a .streamDeckProfile export (or --help)');o.file=file;return o;}
++const actions=m=>new Map((m.Controllers??[]).flatMap((c,i)=>Object.entries(c.Actions??{}).map(([xy,a])=>[`${i}:${xy}`,a])));
++const describe=a=>a?.States?.[0]?.Title||a?.Settings?.settingsModel?.Title||a?.Settings?.settingsModel?.AddressAction||a?.Settings?.settingsModel?.Address||a?.Name||'(unnamed)';
++function diffActions(old,next){const a=actions(old),b=actions(next),oldById=new Map([...a].map(([k,v])=>[v.ActionID,k])),newById=new Map([...b].map(([k,v])=>[v.ActionID,k]));const lines=[];
++ for(const [k,v] of b){const prevKey=oldById.get(v.ActionID),prev=prevKey!==undefined?a.get(prevKey):a.get(k);if(prevKey!==undefined&&prevKey!==k)lines.push(`  MOVED ${prevKey} -> ${k}: ${describe(v)}`);if(!prev || (prevKey===undefined && newById.has(prev.ActionID)))lines.push(`  ADDED ${k}: ${describe(v)}`);else if(!equal(prev,v)){const fields=new Set([...Object.keys(prev),...Object.keys(v)]);const changes=[...fields].filter(f=>!equal(prev[f],v[f]));const s=prev.Settings?.settingsModel??{},t=v.Settings?.settingsModel??{};const model=[...new Set([...Object.keys(s),...Object.keys(t)])].filter(f=>!equal(s[f],t[f]));lines.push(`  CHANGED ${k}: ${describe(v)} (${changes.join(', ')}${model.length?'; '+model.join(', '):''})`);}}
++ for(const [k,v] of a)if(!newById.has(v.ActionID)&&(!b.has(k)||oldById.has(b.get(k).ActionID)))lines.push(`  REMOVED ${k}: ${describe(v)}`);return lines;}
++function writeJSON(dir,name,obj){const f=path.join(dir,name);if(fs.existsSync(f)&&equal(readJSON(dir,name),obj))return;fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,pretty(obj));}
++function writeBytes(dir,name,data){const f=path.join(dir,name);fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(data))fs.writeFileSync(f,data);}
++function readNames(file){return file?new Set(fs.readFileSync(file,'utf8').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)):new Set();}
++function updateFixture(stage,pages,o){if(!o.datarefs&&!o.commands)return;const file='docs/baseline/observed-bindings.json',f=readJSON(stage,file),refs=new Set(f.datarefs),cmds=new Set(f.commands),availableRefs=readNames(o.datarefs),availableCmds=readNames(o.commands);let n=0;const add=(set,available,v)=>{if(v&&!set.has(v)&&available.has(v)){set.add(v);n++;}};for(const p of pages)for(const a of actions(readJSON(stage,'src/pages/'+p.file)).values()){const s=a.Settings?.settingsModel;if(!s)continue;for(const k of ['Address','Address2','AddressMonitor'])if(typeof s[k]==='string')add(refs,availableRefs,s[k].replace(/\[\d+\]$/,''));if(s.ActionType===10)add(cmds,availableCmds,s.AddressAction);if(s.ActionType===11&&typeof s.AddressAction==='string')add(refs,availableRefs,s.AddressAction.replace(/\[\d+\]$/,''));}if(n){f.datarefs=[...refs].sort();f.commands=[...cmds].sort();writeJSON(stage,file,f);console.log(`Verified ${n} new referenced binding name(s) using supplied runtime exports.`);}}
++function importProfile(o){
++ const entries=unzip(fs.readFileSync(o.file)), getJSON=n=>{assert(entries.has(n),`Missing ${n}`);return JSON.parse(entries.get(n).toString('utf8'));};
++ const roots=[...entries.keys()].filter(n=>/^Profiles\/[^/]+\.sdProfile\/manifest\.json$/i.test(n));assert(roots.length===1,'Expected one native Stream Deck profile in the archive');
++ const prefix=roots[0].slice(0,-'manifest.json'.length),incoming=getJSON(roots[0]),pkg=getJSON('package.json');
++ const oldRoot=readJSON(root,'src/profile.json'),oldPages=readJSON(root,'src/pages.json'),oldPkg=readJSON(root,'src/streamdeck-package.json');
++ assert(incoming.Version===oldRoot.Version,'Unsupported Stream Deck manifest version');
++ assert(incoming.Device?.Model===oldRoot.Device.Model&&pkg.DeviceModel===oldPkg.DeviceModel,'Export is not for this 15-key Stream Deck model');
++ assert(Array.isArray(incoming.Pages?.Pages)&&incoming.Pages.Default,'Missing profile page order/default');
++ const re=/^Profiles\/([0-9a-f-]+)\/manifest\.json$/i;
++ const incomingPages=[];const recognized=new Set(['package.json',roots[0]]);
++ for(const [name] of entries){if(!name.startsWith(prefix))continue;const m=re.exec(name.slice(prefix.length));if(!m)continue;const id=norm(m[1]),manifest=getJSON(name),base=name.slice(0,-'manifest.json'.length);assert(typeof manifest.Name==='string'&&Array.isArray(manifest.Controllers),'Invalid page manifest');assert(manifest.Controllers.length===1&&manifest.Controllers[0].Type==='Keypad','Only 15-key Keypad manifests are supported');assert(manifest.Controllers[0].Actions&&typeof manifest.Controllers[0].Actions==='object'&&!Array.isArray(manifest.Controllers[0].Actions),'Missing page actions');const images=new Map();recognized.add(name);for(const [f,data] of entries)if(f.startsWith(base+'Images/')){const rel=safeName(f.slice((base+'Images/').length));images.set(rel,data);recognized.add(f);}incomingPages.push({id,manifest,images});}
++ assert(incomingPages.length>0&&new Set(incomingPages.map(p=>p.id)).size===incomingPages.length,'Missing or duplicate page manifests');
++ for(const name of entries.keys())assert(recognized.has(name),`Unsupported archive member (would otherwise be lost): ${name}`);
++ const oldById=new Map(oldPages.map(p=>[norm(p.id),p])),oldByFile=new Map(oldPages.map(p=>[p.file,p])),used=new Set(),idMap=new Map();
++ const match=(p,old)=>{assert(!used.has(old.file),`Multiple exported pages map to ${old.file}`);p.old=old;p.file=old.file;p.target=old.id;used.add(old.file);idMap.set(p.id,norm(old.id));};
++ for(const [id,file] of o.maps){const p=incomingPages.find(p=>p.id===id),old=oldByFile.get(file);assert(p&&old,`Invalid explicit page mapping ${id}=${file}`);match(p,old);}
++ for(const p of incomingPages)if(!p.old&&oldById.has(p.id))match(p,oldById.get(p.id));
++ for(const p of incomingPages)if(!p.old){const candidates=oldPages.filter(q=>!used.has(q.file)&&q.name===p.manifest.Name);if(candidates.length===1&&incomingPages.filter(q=>q.manifest.Name===p.manifest.Name).length===1)match(p,candidates[0]);}
++ assert(incomingPages.some(p=>p.old&&p.old.name),'No matching named Warrior pages. Use the full Warrior export, or explicit --map for renamed pages.');
++ const removed=oldPages.filter(p=>!used.has(p.file));assert(!removed.length||o.allowDelete,`Export is missing pages: ${removed.map(p=>p.file).join(', ')}. Use --allow-delete-pages only for intentional deletions.`);
++ const reserved=new Set(oldPages.map(p=>p.file));for(const p of incomingPages)if(!p.old){let s=slug(p.manifest.Name),n=1,f=s+'.json';while(reserved.has(f))f=`${s}-${++n}.json`;reserved.add(f);p.file=f;p.target=p.id;idMap.set(p.id,p.id);}
++ assert(new Set(incomingPages.map(p=>norm(p.target))).size===incomingPages.length,'Duplicate mapped page UUIDs');
++ const mapId=id=>{const mapped=idMap.get(norm(id));assert(mapped,`Unknown page target ${id}`);return mapped===norm(id)?id:mapped.toLowerCase();};
++ const newRoot=structuredClone(oldRoot);newRoot.Pages.Default=mapId(incoming.Pages.Default);newRoot.Pages.Pages=incoming.Pages.Pages.map(mapId);assert(new Set(newRoot.Pages.Pages.map(norm)).size===newRoot.Pages.Pages.length,'Duplicate ordered pages');
++ // Keep device UUID, release metadata and current-page selection from the repository.
++ const order=[...oldPages.filter(p=>used.has(p.file)).map(p=>incomingPages.find(q=>q.file===p.file)),...incomingPages.filter(p=>!p.old)];
++ const newPages=order.map(p=>({id:p.target,file:p.file,name:p.manifest.Name}));
++ for(const p of order){for(const a of actions(p.manifest).values())if(a.Settings?.ProfileUUID)a.Settings.ProfileUUID=mapId(a.Settings.ProfileUUID);}
++ const stage=fs.mkdtempSync(path.join(os.tmpdir(),'warrior-import-'));
++ try{
++  for(const d of ['src','docs/baseline','scripts'])fs.cpSync(path.join(root,d),path.join(stage,d),{recursive:true});fs.copyFileSync(path.join(root,'package.json'),path.join(stage,'package.json'));
++  writeJSON(stage,'src/profile.json',newRoot);writeJSON(stage,'src/pages.json',newPages);
++  const newPkg=structuredClone(oldPkg);newPkg.RequiredPlugins=[...new Set([...(oldPkg.RequiredPlugins??[]),...(pkg.RequiredPlugins??[])])];writeJSON(stage,'src/streamdeck-package.json',newPkg);
++  console.log(`Import ${path.basename(o.file)} — ${o.apply?'APPLY':'DRY RUN'}\nCoordinates below are controller:column,row (controller 0 is the keypad).`);
++  for(const p of removed){console.log(`DELETE PAGE ${p.file}`);fs.rmSync(path.join(stage,'src/pages',p.file));fs.rmSync(path.join(stage,'src/page-images',p.file.slice(0,-5)),{recursive:true,force:true});}
++  for(const p of order){const f='src/pages/'+p.file,dir='src/page-images/'+p.file.slice(0,-5),prev=p.old?readJSON(root,f):{};if(!p.old)console.log(`NEW PAGE ${p.file}`);if(p.old&&p.id!==norm(p.target))console.log(`MATCH ${p.manifest.Name}: ${p.id} -> ${p.target}`);if(!equal(prev,p.manifest)){console.log(`PAGE ${p.file}`);for(const line of diffActions(prev,p.manifest))console.log(line);if(prev.Name!==p.manifest.Name)console.log(`  NAME ${JSON.stringify(prev.Name)} -> ${JSON.stringify(p.manifest.Name)}`);}writeJSON(stage,f,p.manifest);
++   for(const rel of readFiles(path.join(stage,dir)))if(!p.images.has(rel))fs.rmSync(path.join(stage,dir,rel));for(const [rel,data] of p.images)writeBytes(stage,`${dir}/${rel}`,data);
++  }
++  if(o.assets){assert(fs.statSync(o.assets).isDirectory(),'--assets must point to the installed Images/WarriorII directory');for(const rel of readFiles(o.assets)){safeName(rel);assert(/\.png$/i.test(rel),`Only PNG custom assets are supported: ${rel}`);const bytes=fs.readFileSync(path.join(o.assets,rel));assert(bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')),`Invalid PNG: ${rel}`);writeBytes(stage,'src/pilotsdeck-assets/Images/WarriorII/'+rel,bytes);}}
++  updateFixture(stage,newPages,o);
++  const scopes=['src','docs/baseline'],changes=[];for(const scope of scopes){const before=new Set(readFiles(path.join(root,scope))),after=new Set(readFiles(path.join(stage,scope)));for(const rel of new Set([...before,...after])){const f=scope+'/'+rel;if(!after.has(rel))changes.push(['DELETE',f]);else if(!before.has(rel))changes.push(['ADD',f]);else if(!fs.readFileSync(path.join(root,f)).equals(fs.readFileSync(path.join(stage,f))))changes.push(['UPDATE',f]);}}
++  console.log(`\n${changes.length} source file change(s):`);for(const [op,f] of changes)console.log(`  ${op} ${f}`);
++  const validation=spawnSync(process.execPath,[path.join(stage,'scripts/build.mjs'),'--check'],{cwd:stage,stdio:'inherit'});assert(validation.status===0,'Staged profile failed validation; repository unchanged. For unverified binding names, supply DataRefTool exports with --datarefs / --commands; for missing Warrior graphics, supply --assets.');
++  if(o.apply){for(const [op,f] of changes){if(op==='DELETE')fs.rmSync(path.join(root,f));else writeBytes(root,f,fs.readFileSync(path.join(stage,f)));}console.log('Applied. Review git diff, run npm test and npm run build, then commit source changes.');}else console.log('Dry run complete. No source files changed. Repeat with --apply to synchronize.');
++ }finally{fs.rmSync(stage,{recursive:true,force:true});}
++}
++try{const o=parseArgs(process.argv.slice(2));if(o.help)console.log(`Usage: npm run import -- path/to/Warrior.streamDeckProfile [--apply]\nDefault: dry run; --apply writes validated changes.\n--assets PATH        Installed PilotsDeck Images/WarriorII PNG folder\n--datarefs PATH      DataRefTool runtime DataRef names (only used new names recorded)\n--commands PATH      DataRefTool runtime command names (only used new names recorded)\n--map UUID=file.json Explicit match for renamed/re-IDed pages\n--allow-delete-pages Permit intentional removal of missing pages\n--dry-run            Preview without writing (default)`);else importProfile(o);}catch(e){console.error(`Import failed: ${e.message}`);process.exitCode=1;}
+diff --git a/scripts/import.test.mjs b/scripts/import.test.mjs
+new file mode 100644
+index 0000000..df92f24
+--- /dev/null
++++ b/scripts/import.test.mjs
+@@ -0,0 +1,45 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { spawnSync } from 'node:child_process';
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { randomUUID } from 'node:crypto';
++import { unzip,zip } from './zip.mjs';
++
++const root=fileURLToPath(new URL('../',import.meta.url));
++const baselineDir=path.join(root,'releases/v0.2.1');
++const baseline=path.join(baselineDir,fs.readdirSync(baselineDir).find(f=>f.endsWith('.streamDeckProfile')));
++const original=unzip(fs.readFileSync(baseline));
++const originalPackage=unzip(fs.readFileSync(path.join(baselineDir,fs.readdirSync(baselineDir).find(f=>f.endsWith('.ppp')))));
++const rootEntry=[...original.keys()].find(f=>/^Profiles\/[^/]+\.sdProfile\/manifest\.json$/.test(f));
++const prefix=rootEntry.slice(0,-'manifest.json'.length);
++const parse=(m,k)=>JSON.parse(m.get(k));const put=(m,k,o)=>m.set(k,Buffer.from(JSON.stringify(o)));
++const page=(m,name)=>[...m.keys()].find(f=>f.startsWith(prefix+'Profiles/')&&f.endsWith('/manifest.json')&&parse(m,f).Name===name);
++function workspace(t){const d=fs.mkdtempSync(path.join(os.tmpdir(),'warrior-import-test-'));t.after(()=>fs.rmSync(d,{recursive:true,force:true}));for(const f of ['src','docs/baseline','scripts'])fs.cpSync(path.join(root,f),path.join(d,f),{recursive:true});fs.copyFileSync(path.join(root,'package.json'),path.join(d,'package.json'));return d;}
++// Each test uses the archived baseline, even when current source has been edited.
++function baselineWorkspace(t){const d=workspace(t);const assetRoot=path.join(d,'src/pilotsdeck-assets');fs.rmSync(assetRoot,{recursive:true,force:true});for(const [k,v] of originalPackage)if(k.startsWith('Images/')){const f=path.join(assetRoot,k);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,v);}const baselineNames={'':'default',HOME:'home',START:'start','LIGHT/GND':'light-gnd',COM:'com',NAV:'nav',GPS:'gps',AUTOPILOT:'autopilot',INSTRUMENTS:'instruments',ENGINE:'engine',XPDR:'xpdr',TOOLS:'tools'};
++ fs.rmSync(path.join(d,'src/pages'),{recursive:true,force:true});fs.rmSync(path.join(d,'src/page-images'),{recursive:true,force:true});fs.mkdirSync(path.join(d,'src/pages'),{recursive:true});const pages=[];const rootModel=parse(original,rootEntry);const ordered=[rootModel.Pages.Default,...rootModel.Pages.Pages].map(v=>v.toUpperCase());const manifestIds=[...original.keys()].filter(k=>k.startsWith(prefix+'Profiles/')&&k.endsWith('/manifest.json')).map(k=>k.split('/').at(-2));for(const id of manifestIds)if(!ordered.includes(id.toUpperCase()))ordered.push(id.toUpperCase());
++ const save=(f,o)=>fs.writeFileSync(path.join(d,f),JSON.stringify(o,null,2)+'\n');for(const id of ordered){const base=prefix+'Profiles/'+id+'/',m=parse(original,base+'manifest.json'),file=baselineNames[m.Name]+'.json';assert(baselineNames[m.Name]!==undefined);pages.push({id,file,name:m.Name});save('src/pages/'+file,m);for(const [key,data] of original)if(key.startsWith(base+'Images/')){const f=path.join(d,'src/page-images',file.slice(0,-5),key.slice((base+'Images/').length));fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data);}}
++ save('src/pages.json',pages);save('src/profile.json',rootModel);save('src/streamdeck-package.json',parse(original,'package.json'));return d;}
++function run(d,m,args=[]){const f=path.join(d,'test.streamDeckProfile');fs.writeFileSync(f,zip([...m]));return spawnSync(process.execPath,[path.join(d,'scripts/import.mjs'),f,...args],{cwd:d,encoding:'utf8'});}
++const ok=r=>assert.equal(r.status,0,r.stdout+'\n'+r.stderr);
++const bad=(r,re)=>{assert.notEqual(r.status,0,r.stdout);assert.match(r.stderr+ r.stdout,re);};
++const json=(d,p)=>JSON.parse(fs.readFileSync(path.join(d,p)));
++const homeFile='src/pages/home.json';
++const modify=(m,name,fn)=>{const f=page(m,name),o=parse(m,f);fn(o.Controllers[0].Actions,o);put(m,f,o);};
++
++test('baseline round-trip is a no-op; dry run never writes',t=>{const d=baselineWorkspace(t);const r=run(d,original);ok(r);assert.match(r.stdout,/0 source file change\(s\)/);const a=run(d,original,['--apply']);ok(a);assert.match(a.stdout,/0 source file change\(s\)/);});
++test('move, edit and add buttons; imports assets; preserves device metadata; idempotent',t=>{const d=baselineWorkspace(t),m=new Map(original),before=fs.readFileSync(path.join(d,homeFile));const device=json(d,'src/profile.json').Device;
++ modify(m,'HOME',a=>{[a['0,0'],a['1,0']]=[a['1,0'],a['0,0']];a['1,0'].Settings.settingsModel.OnState='2';});
++ modify(m,'TOOLS',a=>{const k=Object.keys(a).find(k=>a[k].Settings?.settingsModel);const copy=structuredClone(a[k]);copy.ActionID=randomUUID();a['0,0']=copy;});
++ const h=page(m,'HOME').replace('manifest.json','Images/');const img=[...m].find(([k])=>k.startsWith(h));m.set(h+'new-icon.png',img[1]);const rRoot=parse(m,rootEntry);rRoot.Device.UUID=randomUUID();rRoot.Name='My local renamed profile';rRoot.Pages.Current=rRoot.Pages.Pages[0];put(m,rootEntry,rRoot);
++ const preview=run(d,m);ok(preview);assert.match(preview.stdout,/MOVED/);assert.match(preview.stdout,/CHANGED/);assert(fs.readFileSync(path.join(d,homeFile)).equals(before));
++ ok(run(d,m,['--apply']));assert.equal(json(d,homeFile).Controllers[0].Actions['1,0'].Settings.settingsModel.OnState,'2');assert.deepEqual(json(d,'src/profile.json').Device,device);assert.equal(json(d,'src/profile.json').Name,parse(original,rootEntry).Name);assert(fs.existsSync(path.join(d,'src/page-images/home/new-icon.png')));const repeat=run(d,m);ok(repeat);assert.match(repeat.stdout,/0 source file change\(s\)/);});
++test('remaps a new page UUID by name and preserves folder navigation',t=>{const d=baselineWorkspace(t),m=new Map(original),f=page(m,'TOOLS'),oldId=f.split('/').at(-2),newId=randomUUID().toUpperCase();for(const [k,v] of [...m])if(k.startsWith(prefix+'Profiles/'+oldId+'/')){m.delete(k);m.set(k.replace('/'+oldId+'/','/'+newId+'/'),v);}modify(m,'HOME',a=>{const folder=Object.values(a).find(x=>x.Settings?.ProfileUUID?.toUpperCase()===oldId);assert(folder);folder.Settings.ProfileUUID=newId.toLowerCase();});const r=run(d,m,['--apply']);ok(r);assert.match(r.stdout,/MATCH TOOLS/);assert.match(r.stdout,/0 source file change\(s\)/);});
++test('new page and ordered navigation are included',t=>{const d=baselineWorkspace(t),m=new Map(original),id=randomUUID().toUpperCase();put(m,prefix+'Profiles/'+id+'/manifest.json',{Controllers:[{Actions:{},Type:'Keypad'}],Icon:'',Name:'NEW TEST'});const p=parse(m,rootEntry);p.Pages.Pages.push(id.toLowerCase());put(m,rootEntry,p);ok(run(d,m,['--apply']));assert.equal(json(d,'src/pages/new-test.json').Name,'NEW TEST');assert(json(d,'src/profile.json').Pages.Pages.includes(id.toLowerCase()));});
++test('missing page requires explicit deletion and invalid links fail validation',t=>{const d=baselineWorkspace(t),m=new Map(original),f=page(m,'TOOLS'),base=f.replace('manifest.json','');for(const k of [...m.keys()])if(k.startsWith(base))m.delete(k);bad(run(d,m,['--apply']),/missing pages/i);bad(run(d,m,['--apply','--allow-delete-pages']),/Missing folder|Unknown page target/);assert(fs.existsSync(path.join(d,'src/pages/tools.json')));modify(m,'HOME',a=>{for(const [k,v] of Object.entries(a))if(v.Settings?.ProfileUUID)delete a[k];});ok(run(d,m,['--apply','--allow-delete-pages']));assert(!fs.existsSync(path.join(d,'src/pages/tools.json')));});
++test('new binding names require supplied runtime evidence; failure leaves source unchanged',t=>{const d=baselineWorkspace(t),m=new Map(original),before=fs.readFileSync(path.join(d,homeFile));modify(m,'HOME',a=>{a['0,0'].Settings.settingsModel.Address='sim/test/new_ref[0]';a['0,0'].Settings.settingsModel.AddressAction='sim/test/new_cmd';});bad(run(d,m,['--apply']),/unverified DataRef/);assert(fs.readFileSync(path.join(d,homeFile)).equals(before));const refs=path.join(d,'refs.txt'),cmds=path.join(d,'cmds.txt');fs.writeFileSync(refs,'sim/test/new_ref\nsim/test/unrelated\n');fs.writeFileSync(cmds,'sim/test/new_cmd\n');ok(run(d,m,['--apply','--datarefs',refs,'--commands',cmds]));const fixture=json(d,'docs/baseline/observed-bindings.json');assert(fixture.datarefs.includes('sim/test/new_ref'));assert(!fixture.datarefs.includes('sim/test/unrelated'));assert(fixture.commands.includes('sim/test/new_cmd'));});
++test('missing custom PNG must be explicitly provided',t=>{const d=baselineWorkspace(t),m=new Map(original);modify(m,'HOME',a=>{a['0,0'].Settings.settingsModel.OnImage='Images/WarriorII/added.png';});bad(run(d,m,['--apply']),/Missing custom asset/);const folder=path.join(d,'custom'),assetDir=path.join(d,'src/pilotsdeck-assets/Images/WarriorII');fs.mkdirSync(folder);const sample=fs.readdirSync(assetDir).find(f=>f.endsWith('.png'));fs.copyFileSync(path.join(assetDir,sample),path.join(folder,'added.png'));ok(run(d,m,['--apply','--assets',folder]));assert(fs.existsSync(path.join(assetDir,'added.png')));});
++test('rejects wrong model, path traversal and unhandled archive entries',t=>{const d=baselineWorkspace(t),m=new Map(original);m.set('../escape.txt',Buffer.from('no'));bad(run(d,m,['--apply']),/Unsafe path/);m.delete('../escape.txt');m.set(prefix+'Images/unsupported.png',Buffer.from('no'));bad(run(d,m,['--apply']),/Unsupported archive member/);m.delete(prefix+'Images/unsupported.png');const p=parse(m,rootEntry);p.Device.Model='wrong';put(m,rootEntry,p);bad(run(d,m,['--apply']),/not for this 15-key/);});
+diff --git a/scripts/zip.mjs b/scripts/zip.mjs
+new file mode 100644
+index 0000000..84fe9f3
+--- /dev/null
++++ b/scripts/zip.mjs
+@@ -0,0 +1,47 @@
++import { deflateRawSync, inflateRawSync } from 'node:zlib';
++import assert from 'node:assert/strict';
++
++// ZIP32, UTF-8 names, fixed DOS date, no external package dependencies.
++const table = Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?(0xedb88320^(n>>>1)):(n>>>1);return n>>>0;});
++export function crc32(data){let c=0xffffffff;for(const x of data)c=table[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
++export function zip(entries){const local=[],central=[];let offset=0;const names=new Set();
++ for(const [name,data] of entries){assert(!names.has(name),`Duplicate ZIP entry ${name}`);names.add(name);const n=Buffer.from(name), b=Buffer.from(data), dir=name.endsWith('/'), z=dir?b:deflateRawSync(b,{level:9}), method=dir?0:8, crc=crc32(b);
++ const l=Buffer.alloc(30);l.writeUInt32LE(0x04034b50,0);l.writeUInt16LE(20,4);l.writeUInt16LE(0x800,6);l.writeUInt16LE(method,8);l.writeUInt16LE(33,12);l.writeUInt32LE(crc,14);l.writeUInt32LE(z.length,18);l.writeUInt32LE(b.length,22);l.writeUInt16LE(n.length,26);
++ const c=Buffer.alloc(46);c.writeUInt32LE(0x02014b50,0);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(0x800,8);c.writeUInt16LE(method,10);c.writeUInt16LE(33,14);c.writeUInt32LE(crc,16);c.writeUInt32LE(z.length,20);c.writeUInt32LE(b.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(dir?16:0,38);c.writeUInt32LE(offset,42);local.push(l,n,z);central.push(c,n);offset+=l.length+n.length+z.length;
++ }const cd=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt16LE(entries.length,8);end.writeUInt16LE(entries.length,10);end.writeUInt32LE(cd.length,12);end.writeUInt32LE(offset,16);return Buffer.concat([...local,cd,end]);}
++
++// Read normal single-disk ZIP32 exports without extracting arbitrary paths.
++export function safeName(name) {
++  assert(name && !name.startsWith('/') && !/[\\:\x00-\x1f\x7f]/.test(name), `Unsafe ZIP path: ${name}`);
++  for (const part of name.replace(/\/$/, '').split('/')) {
++    assert(part && part !== '.' && part !== '..' && !/[. ]$/.test(part) && !/[<>"|?*]/.test(part) && !/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(part), `Unsafe path component: ${name}`);
++  }
++  return name;
++}
++export function unzip(buf) {
++  assert(buf.length <= 64 * 1024 ** 2, 'ZIP exceeds 64 MiB');
++  let end = -1;
++  for (let p=buf.length-22; p>=Math.max(0,buf.length-65557); p--) {
++    if(buf.readUInt32LE(p)===0x06054b50 && p+22+buf.readUInt16LE(p+20)===buf.length){end=p;break;}
++  }
++  assert(end>=0,'Not a supported ZIP archive');
++  const count=buf.readUInt16LE(end+10), size=buf.readUInt32LE(end+12), start=buf.readUInt32LE(end+16);
++  assert(buf.readUInt16LE(end+4)===0 && buf.readUInt16LE(end+6)===0 && buf.readUInt16LE(end+8)===count && count<10000 && start+size===end,'Unsupported ZIP64/multi-disk/central directory');
++  const out=new Map(), names=new Set(); let p=start,total=0;
++  for(let i=0;i<count;i++) {
++    assert(p+46<=end && buf.readUInt32LE(p)===0x02014b50,'Invalid central directory entry');
++    const flags=buf.readUInt16LE(p+8),method=buf.readUInt16LE(p+10),crc=buf.readUInt32LE(p+16),compressed=buf.readUInt32LE(p+20),length=buf.readUInt32LE(p+24),n=buf.readUInt16LE(p+28),x=buf.readUInt16LE(p+30),c=buf.readUInt16LE(p+32),off=buf.readUInt32LE(p+42),attrs=buf.readUInt32LE(p+38);
++    assert(p+46+n+x+c<=end && buf.readUInt16LE(p+34)===0,'Invalid ZIP entry bounds');
++    const name=safeName(new TextDecoder('utf-8',{fatal:true}).decode(buf.subarray(p+46,p+46+n))); p+=46+n+x+c;
++    assert(!names.has(name.toLowerCase()),`Duplicate archive entry: ${name}`); names.add(name.toLowerCase());
++    assert(!(flags&0x41) && [0,8].includes(method) && ((attrs>>>16)&0xf000)!==0xa000,`Unsupported ZIP entry: ${name}`);
++    total+=length; assert(length<=16*1024**2 && total<=128*1024**2,'Expanded ZIP size limit exceeded');
++    assert(off+30<=start && buf.readUInt32LE(off)===0x04034b50,'Invalid local ZIP header');
++    const ln=buf.readUInt16LE(off+26),lx=buf.readUInt16LE(off+28),dataStart=off+30+ln+lx;
++    assert(dataStart+compressed<=start && buf.subarray(off+30,off+30+ln).equals(Buffer.from(name)) && buf.readUInt16LE(off+8)===method,'Local ZIP header mismatch');
++    const packed=buf.subarray(dataStart,dataStart+compressed), data=method===0?packed:inflateRawSync(packed,{maxOutputLength:Math.max(1,length)});
++    assert(data.length===length && crc32(data)===crc,`ZIP checksum or length mismatch: ${name}`);
++    if(name.endsWith('/'))assert(length===0,`Nonempty directory: ${name}`);else out.set(name,data);
++  }
++  assert(p===end,'Central directory length mismatch'); return out;
++}
