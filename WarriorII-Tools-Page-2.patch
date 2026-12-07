@@ -1,0 +1,532 @@
+diff --git a/src/page-images/tools/cmd_view_3.png b/src/page-images/tools-2/cmd_view_3.png
+similarity index 100%
+rename from src/page-images/tools/cmd_view_3.png
+rename to src/page-images/tools-2/cmd_view_3.png
+diff --git a/src/page-images/tools-2/nav_tools_back.png b/src/page-images/tools-2/nav_tools_back.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..81d1b26cff0fa0bf86c735a2382e35c0eeb812ab
+GIT binary patch
+literal 2931
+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
+PGYuH&n_a2C?DpV4_Ogj4
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/page-images/tools/nav_tools_2.png b/src/page-images/tools/nav_tools_2.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..2acec36623b537d259b6255d07cdce4bbcba7772
+GIT binary patch
+literal 3172
+zcma)9S5Om*5{-aJ@0}}MMS4*P1W*tV@KPcWIv9En7(l9_h89BysS*)EAyS2l6p=1X
+zY9K&RywXBwhTihH^ZwrZxgUFWc4l{HXJ^lx*<>@5hs+ED3;+Ot+0a1u@ug4y$LOdo
+z(NiLL8vtOEHq_O&2rb$y4zo9ZDAb8ai;ou<WjCwUH*1ke6p@^Y<94VmX%+fddlER^
+z<b!Y8_~6$(ZEH8PQMQ4@`8(9$yf-U)=Ww<@kGONL=EVN^vLr?e#-t2nq(>VXgr4?y
+z@8;8FrpKZ3x9<(NsVe8U$$t(buiOaB{)-|a@*~d9=~?s>etS4W`Dl^H_H#CX$m*JC
+zmRqF|QupV(nzb+X&0Vui3}jP$hdB*(X67wS(6dn#<AbIoss6Y|{$O`qK9@(PIZmZL
+zS_JW+aSNyZQKdPi;&n#l#@@;aAM_JAQ(6PqBaKd3z%E{^XAIxHq0p@+%1?Vr)7?D^
+zDMKuwx`yP<bdX=PFz-58)Rh0&MAZbb*+ntV=L<P>4d92opl?dS;|B2=J5OmpF)Gy`
+zrSj|YxwAoEYR5xq*^&P?aF61rstbhWZbt*iLokPyw)Z5C!B6B+L(a*PKh&gvcXUKJ
+z0tsP$*x!98AWOHr=W6?8f|K#W%9h@Kv(_v(m%!+o8hapR2?Tpdf`<l?X1`7%^>tIu
+z&;GJMJWz3K)e-gauCB_!Ip#s^B_9vCuCzU)M8`lC>z2mrGBKhZ)Kr@7Z9(eTw(?{5
+z>FKV?TSlp)`IAYax%3Ulqd-n2rM%-kvKx%+_#`><Tt}>|LZh`*<QB+hRpo`PUm9`c
+zK6onD%2ANA7j&SHF_7U(rk02kcYa9KdBLi}`^&Y^H)VUN<swUdPvuh}@Zt*fIW_G~
+ziHdAq-YtBiKK8NAoZ&U*<g8V98HX1A?SKZ1q_^+f)MpC$yHJUvN{#=`NhKa4zFv5|
+zER#ppX*@M0S8vwtn_F#z<6<oKTH0$8Mswa&=y<LcVxjYs)cXkBWQluvH0j{BiU3zx
+zWMaDCQlQ|yN(uLwAL+GvLsq1@BQ$eWA${VIabYpKzW2BSp?(zRa_%=cB5THRM=X$Z
+zbXz&H=Um3S;X#>J#9779HuK=S(;8a${QvyDu&R74R5HAHxt9_;fv2Z9=G3{y({uyy
+zl=8RFx?rv>O9BkBJ>s?&X%62<%v0)=;M1RGEBX}e^wGvFsX~F+wyB%bBOYcuW~?<I
+z)_kp`4*YGt<MCfzVHTE)mG94Xf5c4LkngOpI0pq@tk;AfrsgJ4;U$NYhX4i2@^Yn_
+zbx?JA7fDM3nU*BT$Azj_OJrRiVeu>&ooivfejQ+tuQ(5x9_fE1qU-h1sMkMTdwx74
+zYArQWxn-sCE##fnVjB-$$6iijXf!-L!fwvAl~GWruyeHJ8_3K0ZTW7=o)P~bvcCtD
+zUSI#|Sn`)r_SWim3ceh{p3;-6;>^L4*gdN9-KVzkYAb6p>1eESnwc<6*!b|MyUZoO
+z(M*CTNq3lpA0)28Pu-2--3~$HO6$+ykKKpgV>=)b4&h{5H_PMY*5HpkcRjOvvMsW=
+z#yq8rQe^zTY<1D-2xt474|o-**rLu^SpZb8K8X9f1(PveCqu>a7iS0Is?8t3{Ual?
+zKp8QhOl-b7ZrVcl^eLqme#~=s$bF}F?A<ye_+W1wHqV8<oR;F%9#)pMC~`2Cnlmkn
+zsjhr7Pn_9a_~aE-<LWt(3d0t+JTZh7(9$u`+co(!e(#R^3UTZR_|<u<-Lrp-{jG0K
+zS!1)AE;xH!lKm)Y7O#@9aC2IAnYf(l<K)P}!OxkK&d0%j{SSc{7RByHRDxd1tv}@k
+z*Vu(P4=0Gso;*@mNkW}}j!D&~9_ywYX%t%+X!^oqLPHDDDUv*%72|3xX(Vm8Y}9hu
+zHsXr$<V4D2FTLA<zXE}xruxSD%_35w8TdzF3)jfkdR;&JBtGx-d4FgHWy#9REqvT1
+zuo%l*xn7<E#8D3F@$iP}9U1WhGV2SJHomHy7tCj4LoiYg{^YY<4#HubU-{CAfmtp0
+z_zG2m*9Y$oK*0W^=zZAX91rlmwdMMa0~=AlkZ?*&S|oGH>&iXeJdC*};MYaK>_6Ak
+zOo_gS4OP9bG#ij-QsLs1`%yZ_y-6+1zfYKQLQ9<gD(-|hS?pVU5l`33Smt$7*bW-|
+z+?JR(vr*W5!?=JXyBD~+i;QPRc<m!IT(ZE&kFFk*f*GW%3R#y|auu}PM$qR&s=mf0
+z>g427(M#TMX<U?wc9%p%ai12D!rc<qagyF!@O*e~TT)YGGv)6G5lwc&CunP|yu6%7
+z8%&khJ}?9OS|$A=x4K=9aCmWZ9`aDPFKzL-+pBw1uSG3_@-fEHoQs<slxg!))o4HG
+zcfp`EVN;K;_k3dIO+)jr?Os>4p8Og&DB`T2TG(F^FCci0;HY+C44EXH><zmSu&*ZW
+zI0Ptxd=ht0#UT*YYsHYNNpH1<5*CBa;PowIpYWLuY{0^K?IqL7^{yInnwS0Lyq1Wh
+z*K=l>X?GY8XC=gt0&jmAB;L%pd$&V{a+o3hFj2qP0GV)djfv|hX(3GGg)KJy;}pcH
+z)jHj(=+*qYNgJ{hZgRg{iX>m2wG9N(8_=AtS`K)qE5y-tGl?-NCn*ezbp3xY!;#y<
+zdMX?rBnm~zE)=(<C^X%wzI3(4skiDHj@04Y(4D`4a8c-vH4rWfjsC2h$4UDV1lNN`
+zHz@OR)AkiXF(bhVF)_-WqEq&^d;pTY27S%a_;iBelV2#h4Juv_-Ps4V0s8Tpv1AZ@
+z!DC~j2ag7?beJQvzG}tmzVs?0B9iEonUgQ)yHr9GZm5as`Wm^cjMp@3QCQR9vMy_$
+zN(}Xae2Gjk39=$xd;xV=O@QkG3P|%1kEW|~LeN<}l@(e6h16D&6M(*)qnhDD*2o5E
+zL#^kjtT>UavH`cDX)&?^*P&^N|Df-Kqstt2T2>9HAEUhy-wzn0z45FI;NL6pf7N?w
+z>ebo)9uKMn=w|(kPS^=i>SZ(8?&HR5^fb+9O6qNAQ8_}8gT42SR{^AHkO-URaz%W%
+zrc^CD_9WM6NlOoVY-<*tJ1ix;06Gu%!o$v000Wv&cXS-lWsBu*z#4^&8pMe-j6wJ3
+z1e~Ht9(QL+1bK~~DQ0=FqzM-9kFT8ivA!Cq@;1L%EneP=d`?tme1$R<5MVz)KHVq~
+zB;q3?LNVi<71=z$2v$<0)91eNWR_&F^;8<MI-SL*zjt`wA2g{XoUK-yg6<HXQ&X9{
+zyYc02n^iHw(N_R@{i*z9L9$a)|6!<<A9Ccx&!foV<$VbjhU+YV>E*n&Ypm_KN=wxm
+z$1Bl0?DT8+zkRcx@@KK7pzfh?Y&I@&`oZ@?hH2`Y5F4$VfTAFSy-nc(iR^lwgOG%3
+zegM$^Ls|`jOaO&{q+u0G!=~S>US5(7-EY^FJl#cdV@Hf7BR;odf1b4jntQw`Q~|AS
+zeDgaNBE@AfP^UOwOgz~t>m`Jpy_s4ElummNGW;G3$y%+=Y~u|4`=)*m+WDrq2|A0x
+z$A2wF2s4}4Ui_8VIEP!&Z>*C>dfMWp@^T$C@}g))fWz8V<6LKFQN*@{uam2DueT3+
+z4HIrJ*V|1DmX0lnjt5qJ9&$Eu(dc*>peq5e$jS8tshdHw6kRjxUn}o&PEbjFfrQLo
+z0j|HH2AD+d=RcO?OgT9ZIf!JHhsk5U{X+F_X*_@QAZjZkt|?0PQv-Rp4(2!iwm4vd
+zjv5d)*-mXYgEk3MmyilsZ?yy5$Ib2x?UwacGkU<s3WJL7<rE`Gg5Ay&zf+rG7WWh-
+zdQM8_xqo{`tR`s8T?9t|FS*6L3WytLR5#Gu3^B&fc&!||UaDy+f4>FfCZ#H@`5Q=R
+z<C^zsLoo78SNQ{RR<(Zo=rGm<Oz8tQ4|Kn$Z{2hd_J-JOYDy(NK%^@5pl=7bQQXeA
+zmk^`qQK=StKE_C2*3?<45c-3OsgeB;fI5tSE_N&a$`C)BA39dESHYVxoQ*b3T^yLX
+w<*WUzi>;@~W$g=Rmkg9<HAd#bxsP(CndldjXC1zF`8@y(^-Od>=sb!24;a-g!~g&Q
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/pages.json b/src/pages.json
+index ea0116c..ef9dbe8 100644
+--- a/src/pages.json
++++ b/src/pages.json
+@@ -58,5 +58,10 @@
+     "id": "8A648D3E-83CE-4133-8D8E-9FC20E99BDA0",
+     "file": "tools.json",
+     "name": "TOOLS"
++  },
++  {
++    "id": "DC1E2529-5145-4A5B-BCAE-6F2710842E3C",
++    "file": "tools-2.json",
++    "name": "TOOLS 2"
+   }
+ ]
+diff --git a/src/pages/tools-2.json b/src/pages/tools-2.json
+new file mode 100644
+index 0000000..cbec1cb
+--- /dev/null
++++ b/src/pages/tools-2.json
+@@ -0,0 +1,191 @@
++{
++  "Controllers": [
++    {
++      "Actions": {
++        "0,0": {
++          "ActionID": "b51feef2-79f5-4588-a3a8-bfaba4b8a82a",
++          "LinkedTitle": false,
++          "Name": "Simple Button",
++          "Plugin": {
++            "Name": "PilotsDeck",
++            "UUID": "com.extension.pilotsdeck",
++            "Version": "0.9.8.0"
++          },
++          "Resources": null,
++          "Settings": {
++            "settingsModel": {
++              "ActionType": 10,
++              "ActionTypeGuard": 3,
++              "ActionTypeLeft": 3,
++              "ActionTypeLeftPressed": 3,
++              "ActionTypeLong": 1,
++              "ActionTypeRight": 3,
++              "ActionTypeRightPressed": 3,
++              "ActionTypeTouch": 3,
++              "Address": "",
++              "Address2": "",
++              "AddressAction": "SRS/X-Camera/Select_View_ID_3",
++              "AddressActionGuard": "",
++              "AddressActionGuardOff": "",
++              "AddressActionLeft": "",
++              "AddressActionLeftPressed": "",
++              "AddressActionLong": "LuaToggle:Pilotsdeck_FSL:1:5",
++              "AddressActionOff": "",
++              "AddressActionRight": "",
++              "AddressActionRightPressed": "",
++              "AddressActionTouch": "",
++              "AddressBot": "",
++              "AddressColorOff": "",
++              "AddressGuardActive": "",
++              "AddressMonitor": "",
++              "AddressRadioActiv": "",
++              "AddressRadioStandby": "",
++              "AddressTop": "",
++              "BUILD_VERSION": 11,
++              "BarOrientation": 0,
++              "BotImage": "Images/korry/A-ON-Blue.png",
++              "BotRect": "9; 45; 54; 20",
++              "BotState": "",
++              "BoxColor": "#ffffff",
++              "BoxRect": "9; 21; 54; 44",
++              "BoxSize": "2",
++              "CenterLine": false,
++              "CenterLineColor": "#ffffff",
++              "CenterLineThickness": "2",
++              "CriticalColor": "#8b0000",
++              "CriticalRange": "0; 10",
++              "DecodeBCD": false,
++              "DecodeBCDStby": false,
++              "DefaultImage": "Images/WarriorII/cmd_view_3.png",
++              "DefaultRect": "72; 72",
++              "DoNotRequestBvar": true,
++              "DrawArc": false,
++              "DrawBox": false,
++              "DrawWarnRange": false,
++              "FontColor": "#ffffff",
++              "FontColorStby": "#e0e0e0",
++              "FontInherit": true,
++              "FontName": "Arial",
++              "FontSize": "18",
++              "FontStyle": 0,
++              "Format": "",
++              "FormatStby": "",
++              "GaugeColor": "#006400",
++              "GaugeColorOff": "#636363",
++              "GaugeSize": "58; 10",
++              "GuardActiveValue": "",
++              "GuardRect": "0; 0; 72; 72",
++              "HasAction": true,
++              "HasIndication": false,
++              "HasLongPress": false,
++              "HoldSwitch": false,
++              "ImageGuard": "Images/GuardCross.png",
++              "ImageGuardMap": "",
++              "ImageMap": "",
++              "ImageMapBot": "",
++              "IndicationColor": "#ffcc00",
++              "IndicationHideValue": false,
++              "IndicationImage": "",
++              "IndicationTime": "1500",
++              "IndicationUseColor": false,
++              "IndicationValue": "0",
++              "IndicationValueAny": false,
++              "IndicatorColor": "#c7c7c7",
++              "IndicatorFlip": false,
++              "IndicatorSize": "10",
++              "IsEncoder": false,
++              "IsGuarded": false,
++              "IsNewModel": false,
++              "MaximumValue": "100",
++              "MinimumValue": "0",
++              "OffImage": "Images/KorryOffWhiteBottom.png",
++              "OffState": "",
++              "Offset": "0; 0",
++              "OnImage": "Images/KorryOnBlueTop.png",
++              "OnState": "",
++              "RectCoord": "-1; 0; 0; 0",
++              "RectCoord2": "6; 6; 60; 21",
++              "RectCoordStby": "3; 42; 64; 31",
++              "Scalar": "1",
++              "ScalarStby": "1",
++              "ShowBotImage": true,
++              "ShowBotNonZero": false,
++              "ShowText": true,
++              "ShowTopImage": true,
++              "ShowTopNonZero": false,
++              "StartAngle": "135",
++              "StateColorOff": "",
++              "StbyHasDiffFormat": false,
++              "SweepAngle": "180",
++              "SwitchOffState": "",
++              "SwitchOffStateGuard": "",
++              "SwitchOffStateLeft": "",
++              "SwitchOffStateLeftPressed": "",
++              "SwitchOffStateLong": "",
++              "SwitchOffStateRight": "",
++              "SwitchOffStateRightPressed": "",
++              "SwitchOffStateTouch": "",
++              "SwitchOnCurrentValue": false,
++              "SwitchOnState": "",
++              "SwitchOnStateGuard": "",
++              "SwitchOnStateLeft": "",
++              "SwitchOnStateLeftPressed": "",
++              "SwitchOnStateLong": "",
++              "SwitchOnStateRight": "",
++              "SwitchOnStateRightPressed": "",
++              "SwitchOnStateTouch": "",
++              "SymmRange": false,
++              "ToggleSwitch": false,
++              "TopImage": "Images/korry/A-FAULT.png",
++              "TopRect": "9; 21; 54; 20",
++              "TopState": "",
++              "UseColorSwitching": false,
++              "UseControlDelay": false,
++              "UseImageGuardMapping": false,
++              "UseImageMapping": false,
++              "UseLvarReset": false,
++              "UseOnlyTopAddr": false,
++              "UseWarnColors": true,
++              "UseXpCommandOnce": true,
++              "ValueMappings": "",
++              "WarnColor": "#ff8c00",
++              "WarnRange": "10; 20"
++            }
++          },
++          "State": 0,
++          "States": [
++            {
++              "FontFamily": "Tahoma",
++              "FontSize": 19,
++              "FontStyle": "Fett",
++              "FontUnderline": false,
++              "OutlineThickness": 2,
++              "ShowTitle": false,
++              "Title": "VIEW 3",
++              "TitleAlignment": "middle",
++              "TitleColor": "#ffffff"
++            }
++          ],
++          "UUID": "com.extension.pilotsdeck.action.switch"
++        },
++        "4,2": {
++          "ActionID": "73acf8b5-483d-4e2a-9dcb-b22f467dc68a",
++          "LinkedTitle": true,
++          "Name": "Parent Folder",
++          "Settings": {},
++          "State": 0,
++          "States": [
++            {
++              "Image": "Images/nav_tools_back.png",
++              "ShowTitle": false
++            }
++          ],
++          "UUID": "com.elgato.streamdeck.profile.backtoparent"
++        }
++      },
++      "Type": "Keypad"
++    }
++  ],
++  "Icon": "",
++  "Name": "TOOLS 2"
++}
+diff --git a/src/pages/tools.json b/src/pages/tools.json
+index 7ccd0b5..9a9a486 100644
+--- a/src/pages/tools.json
++++ b/src/pages/tools.json
+@@ -2161,170 +2161,20 @@
+           "UUID": "com.extension.pilotsdeck.action.switch"
+         },
+         "3,2": {
+-          "ActionID": "b51feef2-79f5-4588-a3a8-bfaba4b8a82a",
+-          "LinkedTitle": false,
+-          "Name": "Simple Button",
+-          "Plugin": {
+-            "Name": "PilotsDeck",
+-            "UUID": "com.extension.pilotsdeck",
+-            "Version": "0.9.8.0"
+-          },
+-          "Resources": null,
++          "ActionID": "541a7f72-e593-4496-9f16-f3e07482dfaa",
++          "LinkedTitle": true,
++          "Name": "Create Folder",
+           "Settings": {
+-            "settingsModel": {
+-              "ActionType": 10,
+-              "ActionTypeGuard": 3,
+-              "ActionTypeLeft": 3,
+-              "ActionTypeLeftPressed": 3,
+-              "ActionTypeLong": 1,
+-              "ActionTypeRight": 3,
+-              "ActionTypeRightPressed": 3,
+-              "ActionTypeTouch": 3,
+-              "Address": "",
+-              "Address2": "",
+-              "AddressAction": "SRS/X-Camera/Select_View_ID_3",
+-              "AddressActionGuard": "",
+-              "AddressActionGuardOff": "",
+-              "AddressActionLeft": "",
+-              "AddressActionLeftPressed": "",
+-              "AddressActionLong": "LuaToggle:Pilotsdeck_FSL:1:5",
+-              "AddressActionOff": "",
+-              "AddressActionRight": "",
+-              "AddressActionRightPressed": "",
+-              "AddressActionTouch": "",
+-              "AddressBot": "",
+-              "AddressColorOff": "",
+-              "AddressGuardActive": "",
+-              "AddressMonitor": "",
+-              "AddressRadioActiv": "",
+-              "AddressRadioStandby": "",
+-              "AddressTop": "",
+-              "BUILD_VERSION": 11,
+-              "BarOrientation": 0,
+-              "BotImage": "Images/korry/A-ON-Blue.png",
+-              "BotRect": "9; 45; 54; 20",
+-              "BotState": "",
+-              "BoxColor": "#ffffff",
+-              "BoxRect": "9; 21; 54; 44",
+-              "BoxSize": "2",
+-              "CenterLine": false,
+-              "CenterLineColor": "#ffffff",
+-              "CenterLineThickness": "2",
+-              "CriticalColor": "#8b0000",
+-              "CriticalRange": "0; 10",
+-              "DecodeBCD": false,
+-              "DecodeBCDStby": false,
+-              "DefaultImage": "Images/WarriorII/cmd_view_3.png",
+-              "DefaultRect": "72; 72",
+-              "DoNotRequestBvar": true,
+-              "DrawArc": false,
+-              "DrawBox": false,
+-              "DrawWarnRange": false,
+-              "FontColor": "#ffffff",
+-              "FontColorStby": "#e0e0e0",
+-              "FontInherit": true,
+-              "FontName": "Arial",
+-              "FontSize": "18",
+-              "FontStyle": 0,
+-              "Format": "",
+-              "FormatStby": "",
+-              "GaugeColor": "#006400",
+-              "GaugeColorOff": "#636363",
+-              "GaugeSize": "58; 10",
+-              "GuardActiveValue": "",
+-              "GuardRect": "0; 0; 72; 72",
+-              "HasAction": true,
+-              "HasIndication": false,
+-              "HasLongPress": false,
+-              "HoldSwitch": false,
+-              "ImageGuard": "Images/GuardCross.png",
+-              "ImageGuardMap": "",
+-              "ImageMap": "",
+-              "ImageMapBot": "",
+-              "IndicationColor": "#ffcc00",
+-              "IndicationHideValue": false,
+-              "IndicationImage": "",
+-              "IndicationTime": "1500",
+-              "IndicationUseColor": false,
+-              "IndicationValue": "0",
+-              "IndicationValueAny": false,
+-              "IndicatorColor": "#c7c7c7",
+-              "IndicatorFlip": false,
+-              "IndicatorSize": "10",
+-              "IsEncoder": false,
+-              "IsGuarded": false,
+-              "IsNewModel": false,
+-              "MaximumValue": "100",
+-              "MinimumValue": "0",
+-              "OffImage": "Images/KorryOffWhiteBottom.png",
+-              "OffState": "",
+-              "Offset": "0; 0",
+-              "OnImage": "Images/KorryOnBlueTop.png",
+-              "OnState": "",
+-              "RectCoord": "-1; 0; 0; 0",
+-              "RectCoord2": "6; 6; 60; 21",
+-              "RectCoordStby": "3; 42; 64; 31",
+-              "Scalar": "1",
+-              "ScalarStby": "1",
+-              "ShowBotImage": true,
+-              "ShowBotNonZero": false,
+-              "ShowText": true,
+-              "ShowTopImage": true,
+-              "ShowTopNonZero": false,
+-              "StartAngle": "135",
+-              "StateColorOff": "",
+-              "StbyHasDiffFormat": false,
+-              "SweepAngle": "180",
+-              "SwitchOffState": "",
+-              "SwitchOffStateGuard": "",
+-              "SwitchOffStateLeft": "",
+-              "SwitchOffStateLeftPressed": "",
+-              "SwitchOffStateLong": "",
+-              "SwitchOffStateRight": "",
+-              "SwitchOffStateRightPressed": "",
+-              "SwitchOffStateTouch": "",
+-              "SwitchOnCurrentValue": false,
+-              "SwitchOnState": "",
+-              "SwitchOnStateGuard": "",
+-              "SwitchOnStateLeft": "",
+-              "SwitchOnStateLeftPressed": "",
+-              "SwitchOnStateLong": "",
+-              "SwitchOnStateRight": "",
+-              "SwitchOnStateRightPressed": "",
+-              "SwitchOnStateTouch": "",
+-              "SymmRange": false,
+-              "ToggleSwitch": false,
+-              "TopImage": "Images/korry/A-FAULT.png",
+-              "TopRect": "9; 21; 54; 20",
+-              "TopState": "",
+-              "UseColorSwitching": false,
+-              "UseControlDelay": false,
+-              "UseImageGuardMapping": false,
+-              "UseImageMapping": false,
+-              "UseLvarReset": false,
+-              "UseOnlyTopAddr": false,
+-              "UseWarnColors": true,
+-              "UseXpCommandOnce": true,
+-              "ValueMappings": "",
+-              "WarnColor": "#ff8c00",
+-              "WarnRange": "10; 20"
+-            }
++            "ProfileUUID": "dc1e2529-5145-4a5b-bcae-6f2710842e3c"
+           },
+           "State": 0,
+           "States": [
+             {
+-              "FontFamily": "Tahoma",
+-              "FontSize": 19,
+-              "FontStyle": "Fett",
+-              "FontUnderline": false,
+-              "OutlineThickness": 2,
+-              "ShowTitle": false,
+-              "Title": "VIEW 3",
+-              "TitleAlignment": "middle",
+-              "TitleColor": "#ffffff"
++              "Image": "Images/nav_tools_2.png",
++              "ShowTitle": false
+             }
+           ],
+-          "UUID": "com.extension.pilotsdeck.action.switch"
++          "UUID": "com.elgato.streamdeck.profile.openchild"
+         },
+         "4,2": {
+           "ActionID": "d9c0b730-8f7c-447d-bae1-e8a3f8494b0e",
